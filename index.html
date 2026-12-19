@@ -49,7 +49,7 @@ a.b:focus-visible,button:focus-visible{outline:3px solid #8fe3ff;outline-offset:
 <script src="assets/iso/stops.js"></script>
 <script>
 (function(){
-var APP={"stage1": true, "ask": false, "survey": "", "count": ""},ORDER=[["도착과 접수", "2층 입구로 들어와 번호표를 뽑고, 키오스크에서 접수해요.", 1, 4], ["조별로 불려 나가요", "인성검사 중에 약 20명씩 이름이 불리면, 옷을 갈아입고 X-ray와 1층 검사를 다녀와요.", 5, 10], ["내 자리로 돌아와서", "하던 인성검사를 마치고, 고른 은행에 서류를 내요.", 11, 12], ["3층 검사와 판정", "조별로 3층에 올라가 정해진 순서대로 돌아요. 진료과는 해당하는 곳만 가요.", 13, 22], ["마무리", "2층으로 내려와 원래 옷으로 갈아입고 나가요.", 23, 24]],FN={f1:'1층',f2:'2층',f3:'3층'};
+var APP={"stage1": true, "ask": false, "survey": "", "count": ""},ORDER=[["도착과 접수", "2층 입구에서 소지품 검색을 받고 번호표를 뽑은 뒤, 키오스크에서 접수해요.", 1, 5], ["조별로 불려 나가요", "인성검사 중에 약 20명씩 이름이 불리면, 옷을 갈아입고 X-ray와 1층 검사를 다녀와요.", 6, 11], ["내 자리로 돌아와서", "하던 인성검사를 마치고, 고른 은행에 서류를 내요.", 12, 13], ["3층 검사와 판정", "조별로 3층에 올라가 정해진 순서대로 돌아요. 진료과는 해당하는 곳만 가요.", 14, 23], ["마무리", "2층으로 내려와 원래 옷으로 갈아입고 나가요.", 24, 25]],FN={f1:'1층',f2:'2층',f3:'3층'};
 function hit(e){if(APP.count)try{new Image().src=APP.count.replace('{e}',encodeURIComponent(e))}catch(x){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var sv=document.getElementById('survey');

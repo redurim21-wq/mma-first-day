@@ -40,6 +40,9 @@ button{font:inherit;color:#fff;cursor:pointer}
 #cBody ul{list-style:none;margin:6px 0}
 #cBody li{padding:2px 0 2px 18px;position:relative}
 #cBody li::before{content:'✓';position:absolute;left:2px;color:#7fe0a0}
+#cBody .warn{margin:6px 0;padding:6px 9px;border:2px solid #ff8a5c;border-radius:6px;font-size:12px;color:#ffd2bd;background:rgba(255,120,70,.1)}
+#toast.warn{border-color:#ff8a5c;box-shadow:0 0 0 3px #0a0c1c,0 0 18px 4px rgba(255,120,70,.55)}
+#toast.warn b{color:#ffb08f}
 #cBody .only{margin:6px 0;padding:6px 9px;border:2px dashed #8fb1ff;border-radius:6px;font-size:12px;color:#c9d3ff}
 #cBody details{margin:4px 0;font-size:12px;color:#c9d3ff}
 #cBody summary{cursor:pointer;color:#8fb1ff}
@@ -56,6 +59,7 @@ button{font:inherit;color:#fff;cursor:pointer}
 #list button{display:block;width:100%;text-align:left;padding:7px 8px;background:none;border:0;border-bottom:1px solid #2d3878;font-size:13px}
 #list button b{display:inline-block;width:26px;color:#8fb1ff;font-weight:400}
 #list button.done{color:#8a93c0}
+#list button.lock{opacity:.5}
 #list button.cur{color:#ffd23f}
 #list .close{margin-top:10px;text-align:center;border:2px solid #f4f1e8;border-radius:5px;background:#2d3878}
 
@@ -104,8 +108,8 @@ button{font:inherit;color:#fff;cursor:pointer}
   </div>
 </div>
 
-<script src="assets/iso/floors.js"></script>
-<script src="assets/iso/stops.js?v=20261215k"></script>
+<script src="assets/iso/floors.js?v=20261220c"></script>
+<script src="assets/iso/stops.js?v=20261220c"></script>
 <script src="assets/iso/ask.js?v=20261216a"></script><script src="assets/iso/kiosk.js?v=20261215n"></script>
 <script>
 (function(){
@@ -137,7 +141,10 @@ function hit(e){if(!APP.count)return;try{new Image().src=APP.count.replace('{e}'
 /* ---------- 그림 ---------- */
 var IMG={};
 function img(src){if(IMG[src])return IMG[src];var i=new Image();i.src=src;IMG[src]=i;return i}
-['f1','f2','f3'].forEach(function(f){img(A+f+'_base.webp');img(A+f+'_atlas.webp')});
+var FV='?v=20261220c'; /* 층 그림을 고치면 바꿀 것 (tools/wc_stair_elev.py 등) */
+['f1','f2','f3'].forEach(function(f){img(A+f+'_base.webp');img(A+f+'_atlas.webp'+FV);img(A+f+'_under.webp?v=20261220a')});
+/* 바깥 땅(ground.webp, 바닥 칸에 무늬를 맞춘 반복 그림)과 층 두께·그림자(f*_under.webp): game_assets/tools/ground_tile.py 로 만듦 (2026-12-20) */
+var GROUND=img(A+'ground.webp?v=20261220a'),groundPat=null;
 var HV='?v=20261210j';var FR=['idle','walk1','walk2','walk3','walk4'];
 ['hero_casual','hero_exam','npc_doc','npc_guard','npc_staff_m','npc_staff_f','npc_staff_f2','npc_staff_f3','npc_exam','npc_exam2','npc_exam3','npc_casual'].forEach(function(k){['fr','br'].forEach(function(v){FR.forEach(function(f){img(A+'hero/'+k+'_'+v+'_'+f+'.png'+HV)})})});
 
@@ -204,7 +211,8 @@ var NPCS=[
   {f:'f2',gx:35,gy:12.35,k:'staff_f',d:'py'},{f:'f2',gx:31.7,gy:12.6,k:'doc',d:'nx'},
   {f:'f1',gx:30.7,gy:17,k:'staff_f3',d:'nx'},{f:'f1',gx:18.5,gy:25.6,k:'doc',d:'ny'},{f:'f1',gx:24.5,gy:25.6,k:'doc',d:'ny'},{f:'f1',gx:17,gy:19.6,k:'exam2',d:'px'},
   {f:'f3',gx:30.3,gy:15.2,k:'exam',d:'px'},{f:'f3',gx:8.5,gy:21.4,k:'exam3',d:'ny'}];
-FL.f3.items.forEach(function(it){if(it.t!=='desk')return;var g,d,k=/^1[4-7]\./.test(it.name)?['staff_m','staff_f2','staff_f','staff_m'][+it.name.slice(1,2)-4]:'doc'; // 3층 서류보완 등 창구는 남녀 섞음
+FL.f3.items.forEach(function(it){if(it.t!=='desk')return;var g,d,k=/^1[0-7]\./.test(it.name)?['staff_f','staff_m','staff_m','staff_f3','staff_m','staff_f2','staff_f','staff_m'][+it.name.slice(1,2)]:'doc'; // 10 적성분류~13 결과배부·14~17 서류 창구 = 직원 (12-20 사용자: 적성분류·보좌관·판정관·결과서 수령은 모두 직원)
+  if(it.room==='psych'){NPCS.push({f:'f3',gx:it.x+.75,gy:it.y-.2,k:['staff_f','staff_m','staff_f2'][(+it.name.slice(-1)||1)-1],d:'py'});return}   // 임상심리실: 직원이 책상 뒤에서 앞(면담자 쪽)을 봄
   if(/^청원경찰/.test(it.name)){NPCS.push({f:'f3',gx:it.x+1,gy:it.y+.4,k:'guard',d:'py'});return}
   if(it.rot===270){g=[it.x+1.75,it.y+.8];d='nx'}else if(it.rot===180){g=[it.x+1,it.y+.35];d='py'}else{g=[it.x+.8,it.y+1.75];d='ny'}
   NPCS.push({f:'f3',gx:g[0],gy:g[1],k:k,d:d})});
@@ -252,17 +260,18 @@ function drawPerson(gx,gy,dir,base,moving,frame,lift,white){var p=P(gx,gy),s=spr
     ctx.beginPath();ctx.moveTo(-11,ty-14);ctx.lineTo(11,ty-14);ctx.lineTo(0,ty);ctx.closePath();ctx.stroke();ctx.fill()}
   ctx.scale(s.flip?-sc:sc,sc);
   ctx.drawImage(im,-48,-108);if(white){ctx.globalAlpha=white;ctx.drawImage(whiteOf(im),-48,-108)}ctx.restore()}
-function drawDoor(l){var y=l.r[1],x0=l.r[0]+.25,x1=l.r[2]-.25,H=58,a=P(x0,y,0),b=P(x1,y,0),c=P(x1,y,H),d=P(x0,y,H);
-  ctx.save();ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();
-  ctx.fillStyle='#2b2840';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='#cfc6ad';ctx.stroke();
-  ctx.strokeStyle='rgba(220,214,190,.55)';ctx.lineWidth=2;for(var k=1;k<6;k++){var h=H*k/6,e=P(x0,y,h),f=P(x1,y,h-6);ctx.beginPath();ctx.moveTo(e[0]+6,e[1]);ctx.lineTo(f[0]-6,f[1]);ctx.stroke()}
-  var m=P((x0+x1)/2,y,H+26);ctx.font='bold 20px Galmuri11,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';var w=ctx.measureText(l.door).width+18;
+/* 측면 계단 출입구 그림은 층 그림에 들어 있음 (tools/wc_stair_elev.py, 2026-12-20). 여기서는 층 이름표만 그 위에 얹음 */
+function drawDoor(l){var y=l.r[1],H=112;
+  ctx.save();var m=P((l.r[0]+l.r[2])/2+.05,y,H+26);ctx.font='bold 20px Galmuri11,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';var w=ctx.measureText(l.door).width+18;
   ctx.fillStyle='#2f8f5b';ctx.fillRect(m[0]-w/2,m[1]-15,w,30);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(m[0]-w/2,m[1]-15,w,30);ctx.fillStyle='#fff';ctx.fillText(l.door,m[0],m[1]+1);ctx.restore()}
 var fx=[];
 function draw(now){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#14172a';ctx.fillRect(0,0,gw,gh);
   cur=FL[ST.view];var z=cam.z;ctx.setTransform(dpr*z,0,0,dpr*z,-cam.x*dpr,-cam.y*dpr);ctx.imageSmoothingEnabled=z<1;
-  var base=IMG[A+ST.view+'_base.webp'],at=IMG[A+ST.view+'_atlas.webp'];
+  var base=IMG[A+ST.view+'_base.webp'],at=IMG[A+ST.view+'_atlas.webp'+FV],under=IMG[A+ST.view+'_under.webp?v=20261220a'];
+  if(!groundPat&&GROUND.naturalWidth)groundPat=ctx.createPattern(GROUND,'repeat');
+  if(groundPat){ctx.fillStyle=groundPat;ctx.fillRect(Math.floor(cam.x/z)-2,Math.floor(cam.y/z)-2,gw/z+4,gh/z+4)}
+  if(under&&under.naturalWidth)ctx.drawImage(under,0,0);
   if(base&&base.naturalWidth)ctx.drawImage(base,0,0);
   // 동선 (바닥 위)
   drawRoute(now);
@@ -270,7 +279,7 @@ function draw(now){
   NPCS.forEach(function(n){if(n.f===ST.view)list.push({k:n.gx+n.gy+.001,n:n})});
   var showHero=ST.view===ST.f&&!(TR&&TR.hideHero);
   if(showHero)list.push({k:hero.gx+hero.gy+.001,h:1});
-  (LINKS[ST.view]||[]).forEach(function(l){if(l.door)list.push({k:(l.r[0]+l.r[2])/2+l.r[1]+.3,d:l})});
+  (LINKS[ST.view]||[]).forEach(function(l){if(l.door)list.push({k:l.r[2]+l.r[1]+.6,d:l})});
   list.sort(function(a,b){return a.k-b.k});
   for(var i=0;i<list.length;i++){var o=list[i];
     if(o.d){drawDoor(o.d);continue}
@@ -343,11 +352,14 @@ function goStop(i){if(i<0||i>=STOPS.length||busy)return;tapSnd();ST.view=ST.f;pa
 async function jumpStop(i){if(busy)return;busy=true;route=null;var s=STOPS[i],fd=$('fade');$('fadeTxt').textContent='';fd.classList.add('on');await wait(350);
   ST.f=s.f;ST.view=s.f;hero.gx=s.at[0];hero.gy=s.at[1];hero.outfit=outfitAt(i);armed=!linkOf(ST.f,hero.gx,hero.gy);paintFloors();setMode('follow');camUpdate(true);
   fd.classList.remove('on');busy=false;arrive(i,true)}
-function outfitAt(i){return i>=5&&i<=22?'exam':'casual'}  // 5번(탈의실)에서 갈아입은 뒤 ~ 23번(환복)에서 다시 내 옷
+function outfitAt(i){return i>=6&&i<=23?'exam':'casual'}  // 6번(탈의실)에서 갈아입은 뒤 ~ 24번(환복)에서 다시 내 옷 (12-20 입구를 두 지점으로 나눠 번호 +1)
 function arrive(i,quiet){ST.goal=-1;ST.idx=i;ST.done=Math.max(ST.done,i-1);hero.moving=false;var s=STOPS[i];
-  hero.dir='ny';if(!quiet)arriveSnd();paintCard();paintFloors();
+  hero.dir=s.face||'ny';if(!quiet)arriveSnd();paintCard();paintFloors();
   if(s.gain&&ST.items.indexOf(s.gain.name)<0){ST.items.push(s.gain.name);setTimeout(function(){toast(s.gain.name+' 받았어요!',s.gain.desc)},400)}}
-var toastT=0;function toast(a,b){var t=$('toast');t.querySelector('b').textContent=a;t.querySelector('span').textContent=b||'';t.classList.add('show');jingle();clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2600)}
+var toastT=0;function toast(a,b,warn){var t=$('toast');t.querySelector('b').textContent=a;t.querySelector('span').textContent=b||'';t.classList.toggle('warn',!!warn);t.classList.add('show');if(warn)beep(220,.18,'square',.04);else jingle();clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},warn?4200:2600)}
+/* 순서 건너뛰기 주의 (2026-12-20 사용자 "단계를 거치지 않고 다음 단계로 넘어갈 수 없다는 주의"): 다음 지점보다 뒤로는 가지 못하게 하고 알려 줌 */
+function nextAllowed(){return Math.max(ST.idx,ST.done)+1}
+function skipWarn(i){var n=nextAllowed(),s=STOPS[i];toast('순서를 건너뛸 수 없어요',(s.warn?s.warn+' ':'')+'먼저 '+(n+1)+'. '+STOPS[n].name+'부터 해요.',true)}
 
 /* ---------- 안내 카드 ---------- */
 function esc(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
@@ -362,6 +374,7 @@ function paintCard(){var c=$('card');c.classList.remove('fold');$('cFold').textC
   if(s.say)h+='<div class="say">'+esc(s.say)+'</div>';
   if(s.todo&&s.todo.length)h+='<ul>'+s.todo.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>';
   if(s.only)h+='<div class="only">'+esc(s.only)+'</div>';
+  if(s.warn)h+='<div class="warn">⚠ '+esc(s.warn)+'</div>';
   (s.faq||[]).forEach(function(q){h+='<details><summary>'+esc(q[0])+'</summary>'+esc(q[1])+'</details>'});
   $('cBody').innerHTML=h;$('cBody').scrollTop=0;if(s.kiosk)$('kioskBtn').addEventListener('click',openKiosk);
   if(APP.ask!==false)ASK.mount({body:$('cBody'),head:$('cHead'),parent:$('game'),place:'병역판정검사장',no:i+1,stop:s.name,faq:s.faq});
@@ -395,9 +408,9 @@ $('allBtn').addEventListener('click',function(){tapSnd();if(mode==='overview'){S
 [].forEach.call($('floors').children,function(b){b.addEventListener('click',function(){tapSnd();ST.view=b.dataset.f;paintFloors();setMode(ST.view===ST.f&&mode==='follow'?'follow':'overview');showLoc(FNAME[ST.view]+(ST.view===ST.f?'':' 둘러보기'))})});
 function openList(){var L=$('list'),h='',last='';
   STOPS.forEach(function(s,i){if(s.f!==last){h+='<h3>'+FNAME[s.f]+'</h3>';last=s.f}
-    h+='<button data-i="'+i+'" class="'+(i===ST.idx?'cur':i<=ST.done?'done':'')+'"><b>'+(i+1)+'</b>'+esc(s.name)+(i<=ST.done&&i!==ST.idx?' ✓':'')+'</button>'});
+    h+='<button data-i="'+i+'" class="'+(i===ST.idx?'cur':i<=ST.done?'done':i>nextAllowed()?'lock':'')+'"><b>'+(i+1)+'</b>'+esc(s.name)+(i<=ST.done&&i!==ST.idx?' ✓':i>nextAllowed()?' 🔒':'')+'</button>'});
   L.innerHTML=h+'<button class="close">닫기</button>';L.hidden=false}
-$('list').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('list').hidden=true;if(b.dataset.i!==undefined)jumpStop(+b.dataset.i)});
+$('list').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('list').hidden=true;if(b.dataset.i!==undefined){if(+b.dataset.i>nextAllowed()){skipWarn(+b.dataset.i);return}jumpStop(+b.dataset.i)}});
 /* 검사를 마친 기록: 지도(worldmap.html)가 읽고 주인공을 다음 장소로 걸어가게 함 */
 function markDone(){try{var a=localStorage.getItem('worldAt');if(!a||a==='home'||a==='exam'){localStorage.setItem('worldAt','career');localStorage.setItem('worldFrom','exam')}}catch(e){}}
 function ending(){hit('walk-done');if(APP.stage1){endingStage1();return}markDone();var fd=$('fade');$('fadeTxt').innerHTML='오늘 하루, 수고 많았어요!<br><br><span style="font-size:13px;color:#c9d3ff">받은 것: '+(ST.items.join(', ')||'-')+'</span><br><br><button id="again" style="padding:8px 16px;background:#ffd23f;color:#1b2146;border:2px solid #fff;border-radius:5px;font-size:14px">처음부터 다시</button> <button id="toMap" style="padding:8px 16px;background:#2d3878;color:#fff;border:2px solid #fff;border-radius:5px;font-size:14px">지도로 ▶</button>';
@@ -464,9 +477,11 @@ cv.addEventListener('wheel',function(e){e.preventDefault();var r=game.getBoundin
   freeCam();var nz=clamp(cam.z*Math.exp(-e.deltaY*.0015),minZ(),2);cam.z=tgt.z=nz;cam.x=tgt.x=sp[0]*nz-mx;cam.y=tgt.y=sp[1]*nz-my},{passive:false});
 function tapAt(cx,cy){if(busy)return;var r=game.getBoundingClientRect(),sx=cx-r.left,sy=cy-r.top,best=-1,bd=1e9;
   STOPS.forEach(function(s,i){if(s.f!==ST.view||!s._mk)return;var m=s._mk,px=m[0]*cam.z-cam.x,py=m[1]*cam.z-cam.y,d=Math.hypot(px-sx,py-sy);if(d<Math.max(24,m[2]*cam.z+8)&&d<bd){bd=d;best=i}});
+  if(best>nextAllowed()){skipWarn(best);return}
   if(best>=0){if(STOPS[best].f===ST.f&&best!==ST.idx)goStop(best);else if(best!==ST.idx)jumpStop(best);return}
   if(ST.view!==ST.f)return;var w=scenePt(cx,cy),g=toGrid(w[0],w[1]);tapSnd();fx.push({gx:g[0],gy:g[1],t:performance.now()});
-  ST.goal=-1;if(ST.idx>=0)paintCard();if(mode==='overview')setMode('follow');walkTo(g[0],g[1])}
+  ST.goal=-1;if(ST.idx>=0)paintCard();if(mode==='overview')setMode('follow');walkTo(g[0],g[1]);
+  var ah=STOPS.findIndex(function(s,i){return i>nextAllowed()&&s.f===ST.f&&Math.hypot(s.at[0]-g[0],s.at[1]-g[1])<1.6});if(ah>=0)skipWarn(ah)}   // 직접 걸어서 뒤 단계 자리로 가면 주의만 줌
 var KD={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
 addEventListener('keydown',function(e){if(KIOSK.isOpen)return;if(document.activeElement&&document.activeElement.id==='kioskBtn'&&(e.key===' '||e.key==='Enter'))return;var d=KD[e.key];if(d){e.preventDefault();keys[d]=true;return}
   if(e.key===' '||e.key==='Enter'){e.preventDefault();if(e.repeat)return;if(!playing){start();return}if(TR){endTransform();return}if(!$('list').hidden){$('list').hidden=true;return}$('bNext').click()}
@@ -479,7 +494,7 @@ function keyVec(){var x=(keys.right?1:0)-(keys.left?1:0),y=(keys.down?1:0)-(keys
 $('title').addEventListener('pointerdown',function(e){e.preventDefault();start()});
 function start(){if(playing)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}
   okSnd();$('title').hidden=true;playing=true;paintCard();paintFloors();setMode('overview');camUpdate(true);showLoc('2층 전체');hit('walk-start');
-  if(QS.get('kiosk')==='1')jumpStop(2).then(function(){setTimeout(openKiosk,300)})} // 첫 화면의 '키오스크 연습'에서 바로 들어옴
+  if(QS.get('kiosk')==='1')jumpStop(STOPS.findIndex(function(s){return s.kiosk})).then(function(){setTimeout(openKiosk,300)})} // 첫 화면의 '키오스크 연습'에서 바로 들어옴
 // 첫 화면에서 이미 눌러 들어온 경우(?go=1)에는 시작 화면을 다시 누르지 않게 바로 시작. 소리는 첫 터치 때 켜짐
 addEventListener('pointerdown',function(){if(AC&&AC.state==='suspended')AC.resume()},true);
 if(QS.get('go')==='1')setTimeout(start,0);
