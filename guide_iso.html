@@ -142,9 +142,11 @@ function hit(e){if(!APP.count)return;try{new Image().src=APP.count.replace('{e}'
 var IMG={};
 function img(src){if(IMG[src])return IMG[src];var i=new Image();i.src=src;IMG[src]=i;return i}
 var FV='?v=20261220c'; /* 층 그림을 고치면 바꿀 것 (tools/wc_stair_elev.py 등) */
-['f1','f2','f3'].forEach(function(f){img(A+f+'_base.webp');img(A+f+'_atlas.webp'+FV);img(A+f+'_under.webp?v=20261220a')});
+['f1','f2','f3'].forEach(function(f){img(A+f+'_base.webp');img(A+f+'_atlas.webp'+FV);img(A+f+'_under.webp?v=20261220a');img(A+f+'_annex.webp?v=20261221a')});
 /* 바깥 땅(ground.webp, 바닥 칸에 무늬를 맞춘 반복 그림)과 층 두께·그림자(f*_under.webp): game_assets/tools/ground_tile.py 로 만듦 (2026-12-20) */
 var GROUND=img(A+'ground.webp?v=20261220a'),groundPat=null;
+/* 정문 앞 4차로 도로·인도·횡단보도, 왼쪽 위 주차장 (위성사진 배치를 따름, 세 층 같이 씀): game_assets/tools/annex_roof.py (2026-12-21) */
+var ROAD=img(A+'road.webp?v=20261221c');
 var HV='?v=20261210j';var FR=['idle','walk1','walk2','walk3','walk4'];
 ['hero_casual','hero_exam','npc_doc','npc_guard','npc_staff_m','npc_staff_f','npc_staff_f2','npc_staff_f3','npc_exam','npc_exam2','npc_exam3','npc_casual'].forEach(function(k){['fr','br'].forEach(function(v){FR.forEach(function(f){img(A+'hero/'+k+'_'+v+'_'+f+'.png'+HV)})})});
 
@@ -268,10 +270,13 @@ var fx=[];
 function draw(now){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#14172a';ctx.fillRect(0,0,gw,gh);
   cur=FL[ST.view];var z=cam.z;ctx.setTransform(dpr*z,0,0,dpr*z,-cam.x*dpr,-cam.y*dpr);ctx.imageSmoothingEnabled=z<1;
-  var base=IMG[A+ST.view+'_base.webp'],at=IMG[A+ST.view+'_atlas.webp'+FV],under=IMG[A+ST.view+'_under.webp?v=20261220a'];
+  var base=IMG[A+ST.view+'_base.webp'],at=IMG[A+ST.view+'_atlas.webp'+FV],under=IMG[A+ST.view+'_under.webp?v=20261220a'],annex=IMG[A+ST.view+'_annex.webp?v=20261221a'];
   if(!groundPat&&GROUND.naturalWidth)groundPat=ctx.createPattern(GROUND,'repeat');
   if(groundPat){ctx.fillStyle=groundPat;ctx.fillRect(Math.floor(cam.x/z)-2,Math.floor(cam.y/z)-2,gw/z+4,gh/z+4)}
+  if(ROAD.naturalWidth)ctx.drawImage(ROAD,-800,0);
   if(under&&under.naturalWidth)ctx.drawImage(under,0,0);
+  /* 층에서 그리지 않은 자리(화장실·계단실·사무실)를 덮는 지붕 + 건물 뒤 나무: game_assets/tools/annex_roof.py */
+  if(annex&&annex.naturalWidth)ctx.drawImage(annex,0,0);
   if(base&&base.naturalWidth)ctx.drawImage(base,0,0);
   // 동선 (바닥 위)
   drawRoute(now);
