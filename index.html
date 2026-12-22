@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>병역 첫날 · 병역판정검사 미리 보기 (시범운행)</title>
-<meta name="description" content="부산지방병무청 병역판정검사장의 접수 키오스크와 검사 순서를 휴대전화로 미리 보는 시범운행 안내 화면이에요. 비공식이에요.">
+<meta name="description" content="부산지방병무청 병역판정검사장의 검사 순서를 휴대전화로 미리 보는 시범운행 안내 화면이에요. 비공식이에요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box;margin:0;padding:0}
@@ -34,9 +34,8 @@ a.b:focus-visible,button:focus-visible{outline:3px solid #8fe3ff;outline-offset:
 <main id="home">
 <span class="badge">시범운행 · 비공식</span>
 <div class="hd"><img src="assets/iso/hero/hero_casual_fr_idle.png" alt=""><div><h1>병역 첫날</h1><p class="sub">부산지방병무청<br>병역판정검사 미리 보기</p></div></div>
-<a class="b main" href="guide_iso.html?go=1&amp;kiosk=1"><b>접수 키오스크 연습 ▶</b><span>번호가 불리기 전에 접수 화면을 미리 눌러 보세요. 실제 정보는 넣지 않아요.</span></a>
+<a class="b main" href="guide_iso.html?go=1"><b>전체 미리 걸어 보기 ▶</b><span>검사장 1~3층, 26곳을 차례로 따라가요. 접수 키오스크도 눌러 볼 수 있어요.</span></a>
 <button class="b" type="button" id="showOrder"><b>오늘 검사 순서 한눈에 보기</b><span>무엇을 어떤 순서로 하는지 목록으로 봐요.</span></button>
-<a class="b" href="guide_iso.html?go=1"><b>전체 미리 걸어 보기</b><span>검사장 1~3층, 24곳을 차례로 따라가요.</span></a>
 <p class="note">공식 서비스가 아닌 시범운행 안내예요. 실제 절차와 다를 수 있으니 현장 직원의 안내를 따라 주세요. 이름이나 연락처 같은 개인정보는 받지 않아요.</p>
 <button class="sv" type="button" id="survey"></button>
 </main>
@@ -49,7 +48,7 @@ a.b:focus-visible,button:focus-visible{outline:3px solid #8fe3ff;outline-offset:
 <script src="assets/iso/stops.js"></script>
 <script>
 (function(){
-var APP={"stage1": true, "ask": false, "survey": "", "count": ""},ORDER=[["도착과 접수", "2층 입구에서 소지품 검색을 받고 번호표를 뽑은 뒤, 키오스크에서 접수해요.", 1, 5], ["조별로 불려 나가요", "인성검사 중에 약 20명씩 이름이 불리면, 옷을 갈아입고 X-ray와 1층 검사를 다녀와요.", 6, 11], ["내 자리로 돌아와서", "하던 인성검사를 마치고, 고른 은행에 서류를 내요.", 12, 13], ["3층 검사와 판정", "조별로 3층에 올라가 정해진 순서대로 돌아요. 진료과는 해당하는 곳만 가요.", 14, 23], ["마무리", "2층으로 내려와 원래 옷으로 갈아입고 나가요.", 24, 25]],FN={f1:'1층',f2:'2층',f3:'3층'};
+var APP={"stage1": true, "ask": false, "survey": "", "count": ""},ORDER=[["도착과 접수", "2층 입구에서 소지품 검색을 받고 번호표를 뽑은 뒤, 키오스크에서 접수해요.", 1, 5], ["조별로 불려 나가요", "인성검사 중에 약 20명씩 이름이 불리면, 옷을 갈아입고 X-ray와 1층 검사를 다녀와요.", 6, 11], ["내 자리로 돌아와서", "하던 인성검사를 마치고, 고른 은행에 서류를 낸 뒤 내 자리에서 3층 호출을 기다려요.", 12, 14], ["3층 검사와 판정", "조별로 3층에 올라가 정해진 순서대로 돌아요. 진료과는 해당하는 곳만 가요.", 15, 24], ["마무리", "2층으로 내려와 원래 옷으로 갈아입고 나가요.", 25, 26]],FN={f1:'1층',f2:'2층',f3:'3층'};
 function hit(e){if(APP.count)try{new Image().src=APP.count.replace('{e}',encodeURIComponent(e))}catch(x){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var sv=document.getElementById('survey');
