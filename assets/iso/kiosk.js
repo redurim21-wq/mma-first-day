@@ -23,9 +23,9 @@ css.textContent=[
 '#kz button,#kz a{font:inherit;cursor:pointer}',
 '#kz button:focus-visible,#kz a:focus-visible{outline:3px solid #2f6fd6;outline-offset:2px}',
 '#kzTop{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:#1b2146;border-bottom:3px solid #f4f1e8;z-index:3}',
-'#kzTop .n{font-size:12px;background:#ffd23f;color:#1b2146;border-radius:3px;padding:2px 7px;white-space:nowrap}',
-'#kzTop .t{flex:1;font-size:15px}',
-'#kzTop button,#kzBot button{min-height:40px;padding:6px 12px;font-size:13px;background:#2d3878;color:#fff;border:2px solid #f4f1e8;border-radius:5px}',
+'#kzTop .n{font-size:13.2px;background:#ffd23f;color:#1b2146;border-radius:3px;padding:2px 7px;white-space:nowrap}',
+'#kzTop .t{flex:1;font-size:16.5px}',
+'#kzTop button,#kzBot button{min-height:40px;padding:6px 12px;font-size:14.3px;background:#2d3878;color:#fff;border:2px solid #f4f1e8;border-radius:5px}',
 '#kzStage{flex:1;position:relative;overflow:hidden;min-height:0;background:linear-gradient(#d9d2c0 0 68%,#a98f6c 68% 69%,#c9b48f 69%)}',
 '#kzM{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;transition:transform .65s cubic-bezier(.45,.05,.3,1)}',
 '#kzHead{position:relative;height:110px;background:#181a22;border:4px solid #e9ebf2;border-bottom:0;border-radius:22px 22px 0 0}',
@@ -35,67 +35,67 @@ css.textContent=[
 '#kz.shoot #kzHead .cam::after{background:#7fe0a0;box-shadow:0 0 8px 3px #7fe0a0}',
 '#kzScrBox{background:#181a22;border:solid #e9ebf2;border-width:0 4px;padding:0 8px}',
 '#kzScr{position:relative;height:100%;background:#f3f6fc;color:#1b2146;overflow:hidden;display:flex;flex-direction:column}',
-'#kzScr .hd{flex:none;background:#2a4d9c;color:#fff;text-align:center;padding:9px 6px;font-size:15px;border-bottom:3px solid #ffd23f}',
-'#kzScr .hd small{font-size:11px;background:#ffd23f;color:#1b2146;border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:1px}',
+'#kzScr .hd{flex:none;background:#2a4d9c;color:#fff;text-align:center;padding:9px 6px;font-size:16.5px;border-bottom:3px solid #ffd23f}',
+'#kzScr .hd small{font-size:12.1px;background:#ffd23f;color:#1b2146;border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:1px}',
 '#kzScr .bd{flex:1;min-height:0;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;touch-action:pan-y}',
 '#kzScr .bd>*{flex-shrink:0}#kzScr .bd>.sp{flex:1}',
-'#kzScr h2{font-size:21px;line-height:1.45;font-weight:400}',
-'#kzScr p{font-size:14px;line-height:1.6;color:#46507c}',
+'#kzScr h2{font-size:23.1px;line-height:1.45;font-weight:400}',
+'#kzScr p{font-size:15.4px;line-height:1.6;color:#46507c}',
 '#kzScr .ft{flex:none;display:flex;gap:8px;padding:10px 10px 14px}',
-'.kb{flex:1;min-height:52px;padding:8px 6px;font-size:16px!important;color:#fff;background:#2f6fd6;border:0;border-radius:26px;box-shadow:0 4px 0 #1c4690;line-height:1.3}',
-'.kb.g{background:#6d748c;box-shadow:0 4px 0 #474d61}.kb.sm{font-size:14px!important}',
+'.kb{flex:1;min-height:52px;padding:8px 6px;font-size:17.6px!important;color:#fff;background:#2f6fd6;border:0;border-radius:26px;box-shadow:0 4px 0 #1c4690;line-height:1.3}',
+'.kb.g{background:#6d748c;box-shadow:0 4px 0 #474d61}.kb.sm{font-size:15.4px!important}',
 '.kb.off{background:#b9c0d2;box-shadow:0 4px 0 #97a0b8;color:#3d4666}',
 '.kb:active,.kp:active,.kb.dn,.kp.dn{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)!important;filter:brightness(.9)}',
 '.hot{position:relative;animation:kzHot 1.5s ease-in-out infinite}',
 '[inert] .hot{animation:none;outline:none}',
 '@keyframes kzHot{0%,100%{outline:3px solid rgba(255,190,20,.95);outline-offset:2px}50%{outline:3px solid rgba(255,190,20,.35);outline-offset:6px}}',
-'.kbig{width:78%;min-height:120px;border:0;border-radius:12px;background:#2a7aa6;color:#fff;font-size:26px!important;box-shadow:0 6px 0 #1b5475}',
+'.kbig{width:78%;min-height:120px;border:0;border-radius:12px;background:#2a7aa6;color:#fff;font-size:28.6px!important;box-shadow:0 6px 0 #1b5475}',
 '.kbig:active,.kbig.dn{transform:translateY(5px);box-shadow:0 1px 0 #1b5475}',
-'.kz3{display:flex;gap:6px;width:100%}.kz3>span{flex:1;font-size:13px;padding:8px 2px;border:2px solid #d4dae9;border-radius:6px;background:#fff;line-height:1.5}',
-'.kz3 b{display:block;font-size:16px;font-weight:400;color:#c23b3b}.kz3 .y b{color:#1f7a4b}',
+'.kz3{display:flex;gap:6px;width:100%}.kz3>span{flex:1;font-size:14.3px;padding:8px 2px;border:2px solid #d4dae9;border-radius:6px;background:#fff;line-height:1.5}',
+'.kz3 b{display:block;font-size:17.6px;font-weight:400;color:#c23b3b}.kz3 .y b{color:#1f7a4b}',
 '.kzId{width:100%;max-width:310px;display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:2px solid #8fa6da;border-radius:10px;padding:12px}',
 '.kzFace{position:relative;flex:none;width:84px;height:100px;background:#cfe0f7;border:2px solid #8fa6da;overflow:hidden}',
 '.kzFace img{position:absolute;image-rendering:pixelated;width:211px;left:-65px;top:-23px}',
-'.kzId dl{font-size:14px;line-height:1.5}.kzId dt{color:#5c678f;font-size:12px}.kzId dd{margin-bottom:5px}',
-'.kzRow{width:100%;display:flex;gap:6px;align-items:center;text-align:left;font-size:15px;line-height:1.4}.kzRow>span{flex:1}.kzRow em{font-style:normal;color:#2a62bd}',
-'.kp{min-height:46px;padding:5px 9px;font-size:14px!important;line-height:1.25;background:#6d748c;color:#fff;border:0;border-radius:7px;box-shadow:0 3px 0 #474d61}',
+'.kzId dl{font-size:15.4px;line-height:1.5}.kzId dt{color:#5c678f;font-size:13.2px}.kzId dd{margin-bottom:5px}',
+'.kzRow{width:100%;display:flex;gap:6px;align-items:center;text-align:left;font-size:16.5px;line-height:1.4}.kzRow>span{flex:1}.kzRow em{font-style:normal;color:#2a62bd}',
+'.kp{min-height:46px;padding:5px 9px;font-size:15.4px!important;line-height:1.25;background:#6d748c;color:#fff;border:0;border-radius:7px;box-shadow:0 3px 0 #474d61}',
 '.kp.on{background:#2f6fd6;box-shadow:0 3px 0 #1c4690}.kp.w{background:#fff;color:#1b2146;border:2px solid #aab6d6;box-shadow:none}',
 '.kzHr{width:100%;border-top:2px dotted #b7c1db}',
-'.kzNote{width:100%;text-align:left;font-size:13px!important}',
-'.kzBk{display:flex;gap:8px;width:100%}.kzBk .kp{flex:1;min-height:62px;font-size:15px!important;padding:4px 2px}',
+'.kzNote{width:100%;text-align:left;font-size:14.3px!important}',
+'.kzBk{display:flex;gap:8px;width:100%}.kzBk .kp{flex:1;min-height:62px;font-size:16.5px!important;padding:4px 2px}',
 '.kzBk .kp.on{background:#2f6fd6;color:#fff;border-color:#1c4690}',
-'.kzNum{width:100%;max-width:270px;min-height:50px;border:2px solid #8fa6da;border-radius:8px;background:#fff;color:#2a62bd;font-size:22px;display:flex;align-items:center;justify-content:center}',
-'.kzPad{display:grid;grid-template-columns:repeat(3,66px);gap:8px}.kzPad .kp{font-size:19px!important;background:#e2e7f3;color:#1b2146;box-shadow:0 3px 0 #aab4cd;min-height:46px}',
+'.kzNum{width:100%;max-width:270px;min-height:50px;border:2px solid #8fa6da;border-radius:8px;background:#fff;color:#2a62bd;font-size:24.2px;display:flex;align-items:center;justify-content:center}',
+'.kzPad{display:grid;grid-template-columns:repeat(3,66px);gap:8px}.kzPad .kp{font-size:20.9px!important;background:#e2e7f3;color:#1b2146;box-shadow:0 3px 0 #aab4cd;min-height:46px}',
 '.kzView{position:relative;width:190px;height:190px;background:#26304f;border:3px solid #2f6fd6;border-radius:6px;overflow:hidden}',
-'.kzView img{position:absolute;image-rendering:pixelated;width:336px;left:-76px;top:-22px}',
-'.kzView::after{content:"";position:absolute;inset:12px 30px;border:3px dashed #fff;border-radius:50%}',
-'.kzOk{width:70px;height:70px;border-radius:50%;background:#2a7aa6;color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center}',
-'.kzGo{width:100%;background:#dfe9fb;border-radius:8px;padding:20px 10px;font-size:18px;line-height:1.7}',
-'#kzLoad{position:absolute;inset:0;background:rgba(243,246,252,.88);color:#1b2146;display:flex;align-items:center;justify-content:center;font-size:17px;z-index:3}',
+'.kzView img{position:absolute;image-rendering:pixelated;width:307px;left:-60px;top:-22px}',
+'.kzView::after{content:"";position:absolute;inset:23px 26px;border:3px dashed #fff;border-radius:50%}',
+'.kzOk{width:70px;height:70px;border-radius:50%;background:#2a7aa6;color:#fff;font-size:41.8px;display:flex;align-items:center;justify-content:center}',
+'.kzGo{width:100%;background:#dfe9fb;border-radius:8px;padding:20px 10px;font-size:19.8px;line-height:1.7}',
+'#kzLoad{position:absolute;inset:0;background:rgba(243,246,252,.88);color:#1b2146;display:flex;align-items:center;justify-content:center;font-size:18.7px;z-index:3}',
 '.kzPop{position:absolute;inset:0;background:rgba(20,23,42,.6);display:flex;align-items:center;justify-content:center;padding:14px;z-index:4}',
 '.kzPop>div{width:100%;max-width:310px;max-height:100%;overflow:auto;background:#fff;color:#1b2146;border-radius:10px;padding:18px 14px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}',
 '.kzPop>div>*{flex-shrink:0}.kzPop .r{display:flex;gap:8px;width:100%}',
-'#kzReady{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:210px;background:rgba(27,33,70,.9);color:#fff;border-radius:10px;padding:14px 8px;text-align:center;font-size:15px;line-height:1.7;z-index:4}',
-'#kzReady b{display:block;font-size:28px;font-weight:400;color:#ffd23f}',
+'#kzReady{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:210px;background:rgba(27,33,70,.9);color:#fff;border-radius:10px;padding:14px 8px;text-align:center;font-size:16.5px;line-height:1.7;z-index:4}',
+'#kzReady b{display:block;font-size:30.8px;font-weight:400;color:#ffd23f}',
 '#kzDeck{position:relative;height:310px;background:#e9ebf2;border-top:6px solid #181a22;border-radius:0 0 18px 18px;box-shadow:inset 0 -8px 0 #c3c8d6;padding:12px 10px;color:#1b2146}',
 '#kzDeck .pt{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px}',
-'#kzDeck .pt button{background:none;border:0;padding:0;color:#1b2146;font-size:12px;text-align:center}',
-'#kzDeck .lb{display:block;background:#f8f9fc;border:1px solid #b5bccd;border-radius:4px;padding:4px 1px;margin-bottom:6px;font-size:12px;white-space:nowrap}',
+'#kzDeck .pt button{background:none;border:0;padding:0;color:#1b2146;font-size:13.2px;text-align:center}',
+'#kzDeck .lb{display:block;background:#f8f9fc;border:1px solid #b5bccd;border-radius:4px;padding:4px 1px;margin-bottom:6px;font-size:11.8px;white-space:nowrap}',
 '#kzDeck .sl{display:block;height:62px;background:#d3d8e4;border:2px solid #b5bccd;border-radius:6px;position:relative}',
 '#kzDeck .sl i{position:absolute;left:8%;right:8%;top:24px;height:14px;background:#14172a;border-radius:3px}',
 '#kzDeck .fp i{left:24%;right:24%;top:10px;height:40px;background:#2b2e3a;border:3px solid #14172a}',
 '#kzDeck .lo{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;margin-top:14px}',
 '#kzDeck .ky{display:grid;grid-template-columns:repeat(3,28px);gap:5px;justify-content:center;border:0;background:none}',
 '#kzDeck .ky i{height:23px;background:#f8f9fc;border:1px solid #9aa3b8;border-bottom-width:3px;border-radius:4px}',
-'#kzDeck .rf{height:112px;background:#181a22;color:#fff;border:0;border-radius:10px;font-size:13px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}',
-'#kz #kzCard{position:absolute;right:20px;bottom:18px;width:158px;height:104px;background:#fff;border:2px solid #5c78b8;border-radius:9px;padding:8px;display:flex;gap:8px;align-items:center;color:#1b2146;text-align:left;font-size:13px;line-height:1.5;box-shadow:0 8px 14px rgba(0,0,0,.35);z-index:2}',
+'#kzDeck .rf{height:112px;background:#181a22;color:#fff;border:0;border-radius:10px;font-size:14.3px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}',
+'#kz #kzCard{position:absolute;right:20px;bottom:18px;width:142px;height:104px;background:#fff;border:2px solid #5c78b8;border-radius:9px;padding:8px;display:flex;gap:8px;align-items:center;color:#1b2146;text-align:left;font-size:14.3px;line-height:1.5;box-shadow:0 8px 14px rgba(0,0,0,.35);z-index:2}',
 '#kzCard .kzFace{width:50px;height:62px}#kzCard .kzFace img{width:125px;left:-39px;top:-14px}',
-'#kzCard.in{transform:translateY(-135px);clip-path:inset(100% 0 0 0);transition:transform .8s ease-in,clip-path .45s .4s linear}',
+'#kzDeck .slot i{left:1%;right:1%}#kzDeck .slot.eat i{box-shadow:0 0 0 3px #7fe0a0,0 0 14px 4px #7fe0a0}',
 '#kzStand{height:170px;margin:0 22%;background:#c3c8d6;border-bottom:14px solid #9aa3b8}',
 '#kzFlash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}',
 '#kzFlash.on{animation:kzFl .5s}@keyframes kzFl{0%{opacity:.95}100%{opacity:0}}',
 '#kzBot{background:#1b2146;border-top:3px solid #f4f1e8;padding:9px 10px calc(9px + env(safe-area-inset-bottom));z-index:3}',
-'#kzTip{min-height:44px;font-size:14px;line-height:1.55;color:#ffe68a;display:flex;align-items:center}',
+'#kzTip{min-height:44px;font-size:15.4px;line-height:1.55;color:#ffe68a;display:flex;align-items:center}',
 '#kzBot .r{display:flex;gap:8px;margin-top:7px}#kzBot .r button{flex:1}#kzBot button:disabled{opacity:.35}',
 '#kzM.still,#kzM.still *{transition:none!important}',
 '@media (prefers-reduced-motion: reduce){#kz,#kzM,#kzCard.in{transition:none}.hot{animation:none;outline:3px solid #ffbe14;outline-offset:2px}#kzFlash.on{animation:none}}'
@@ -173,28 +173,35 @@ function go(i,msg){locked=true;var d=document.createElement('div');d.id='kzLoad'
   later(function(){q('#kzScr').appendChild(d)},140);later(function(){snd('ok');setStep(i)},CALM?500:800)}
 function resetCard(){var c=q('#kzCard');if(c)c.remove();
   if(step===1){c=document.createElement('button');c.type='button';c.id='kzCard';c.className='hot';c.dataset.a='card';c.style.position='absolute';
-    c.innerHTML=face()+'<span>신분증<br>(예시)<br>눌러서 넣기</span>';q('#kzDeck').appendChild(c)}}
+    c.innerHTML=face()+'<span>신분증<br>(예시)<br>눌러서<br>밀어 넣기</span>';q('#kzDeck').appendChild(c)}}
 
 /* ---------- 알림창 ---------- */
 var popBack=null;
 function pop(h,label){closePop();popBack=document.activeElement;var p=document.createElement('div');p.className='kzPop';p.setAttribute('role','dialog');p.setAttribute('aria-label',label);p.innerHTML='<div>'+h+'</div>';
   q('#kzStage').appendChild(p);q('#kzM').inert=true;var f=p.querySelector('.hot')||p.querySelector('button,a');if(f)f.focus({preventScroll:true})}
 function closePop(){var p=q('.kzPop');if(!p)return false;p.remove();q('#kzM').inert=false;if(popBack&&el.contains(popBack))popBack.focus({preventScroll:true});return true}
-function staff(lead){pop('<h3 style="font-size:19px;font-weight:400">유인접수 창구</h3><p style="font-size:15px;line-height:1.7">'+(lead?lead+'<br>':'')+'키오스크 옆 유인접수 창구에서<br>직원이 접수를 도와줘요.</p><p style="font-size:13px;line-height:1.7;color:#46507c">신분증이 없거나 모바일 신분증만 있을 때<br>생체정보 수집에 동의하지 않을 때<br>키오스크가 어려울 때</p><div class="r">'+btn('close','연습 계속하기','kb sm')+btn('skip','연습 마치기','kb g sm')+'</div>','유인접수 창구 안내')}
-function benefit(){pop('<h3 style="font-size:19px;font-weight:400">은행별 혜택 영상</h3><p style="font-size:14px;line-height:1.6">각 은행의 공식 유튜브 영상이<br>새 창에서 열려요.</p>'+
+function staff(lead){pop('<h3 style="font-size:20.9px;font-weight:400">유인접수 창구</h3><p style="font-size:16.5px;line-height:1.7">'+(lead?lead+'<br>':'')+'키오스크 옆 유인접수 창구에서<br>직원이 접수를 도와줘요.</p><p style="font-size:14.3px;line-height:1.7;color:#46507c">신분증이 없거나 모바일 신분증만 있을 때<br>생체정보 수집에 동의하지 않을 때<br>키오스크가 어려울 때</p><div class="r">'+btn('close','연습 계속하기','kb sm')+btn('skip','연습 마치기','kb g sm')+'</div>','유인접수 창구 안내')}
+function benefit(){pop('<h3 style="font-size:20.9px;font-weight:400">은행별 혜택 영상</h3><p style="font-size:15.4px;line-height:1.6">각 은행의 공식 유튜브 영상이<br>새 창에서 열려요.</p>'+
   BANKS.map(function(b){return '<a href="'+b.video+'" target="_blank" rel="noopener noreferrer" class="kb" style="width:100%;flex:none;display:flex;align-items:center;justify-content:center;text-decoration:none">'+b.name+' 나라사랑카드 ▶</a>'}).join('')+
-  '<p style="font-size:12px;line-height:1.6;color:#46507c">특정 은행을 추천하지 않아요. 혜택은 바뀔 수 있으니 은행에서 다시 확인하세요.</p><div class="r">'+btn('close','닫기','kb g')+'</div>','은행별 혜택 영상')}
+  '<p style="font-size:13.2px;line-height:1.6;color:#46507c">특정 은행을 추천하지 않아요. 혜택은 바뀔 수 있으니 은행에서 다시 확인하세요.</p><div class="r">'+btn('close','닫기','kb g')+'</div>','은행별 혜택 영상')}
 function shoot(){locked=true;el.classList.add('shoot');look('camera');tip('위쪽 카메라를 바라봐요.');
   var r=document.createElement('div');r.id='kzReady';r.innerHTML='▲<b>준비</b>위쪽 카메라를 바라보세요';later(function(){q('#kzScr').appendChild(r)},CALM?0:500);
   later(function(){snd('shutter');var f=q('#kzFlash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')},2200);
   later(function(){el.classList.remove('shoot');r.remove();look('screen')},2600);
   later(function(){locked=false;tip('사진이 괜찮으면 ‘다음’, 다시 찍고 싶으면 ‘재촬영’을 눌러요.');
-    pop('<h3 style="font-size:18px;font-weight:400;color:#2a62bd">촬영이 완료되었습니다</h3><div class="kzView" style="height:170px"><img src="'+FACE+'" alt="예시 사진"></div><p style="font-size:15px">이 사진으로 진행하시겠습니까?</p><div class="r">'+btn('retake','↻ 재촬영','kb g')+btn('shot','다음 →','kb',1)+'</div>','촬영 완료')},CALM?2700:3300)}
+    pop('<h3 style="font-size:19.8px;font-weight:400;color:#2a62bd">촬영이 완료되었습니다</h3><div class="kzView"><img src="'+FACE+'" alt="예시 사진"></div><p style="font-size:16.5px">이 사진으로 진행하시겠습니까?</p><div class="r">'+btn('retake','↻ 재촬영','kb g')+btn('shot','다음 →','kb',1)+'</div>','촬영 완료')},CALM?2700:3300)}
 
 /* ---------- 누르기 ---------- */
 var SAY={cancel:'실제 화면에도 있는 취소 버튼이에요. 연습은 그대로 이어 갈게요.',doc:'실제 키오스크에서는 여기서 동의서 원문을 볼 수 있어요.',
   print:'프린팅은 지금 쓰지 않는 기능이에요. ‘메인화면’을 누르면 돼요.',finger:'지문 스캐너는 지금 쓰지 않아요. 오른쪽 신분증 스캐너에 신분증을 넣어요.',
   paper:'출력 기능은 지금 쓰지 않아요. 예시 신분증을 눌러 스캐너에 넣어요.',slot:'아래에 있는 예시 신분증을 누르면 여기로 들어가요.',rfid:'나라사랑카드를 대는 곳이에요. 지금은 신분증을 넣을 차례예요.',key:'숫자 버튼이에요. 지금은 신분증을 넣을 차례예요.'};
+/* 신분증: 넣는 곳 앞까지 올린 뒤, 두 번에 나눠 밀어 넣어 사라지게 함 */
+function pushCard(b){var sl=q('.slot'),i=sl.querySelector('i').getBoundingClientRect(),c=b.getBoundingClientRect(),dx=i.left+i.width/2-(c.left+c.width/2),dy=i.top+i.height*.55-c.top,h=c.height;
+  function end(){b.style.visibility='hidden';sl.classList.remove('eat');snd('ok');tip('신분증을 읽고 있어요.');later(function(){look('screen');go(2,'신분증을 읽고 있어요…')},CALM?200:450)}
+  if(CALM||!b.animate){end();return}
+  tip('넣는 곳에 맞춰 끝까지 밀어 넣어요.');later(function(){sl.classList.add('eat');snd('tap')},520);later(function(){snd('tap')},1180);
+  function k(y,o){return {transform:'translate('+dx+'px,'+(dy-y)+'px)',clipPath:'inset('+y+'px 0 0 0)',offset:o}}
+  b.animate([{transform:'none',clipPath:'inset(0 0 0 0)',offset:0},k(0,.27),k(0,.33),k(h*.42,.52),k(h*.42,.62),k(h,1)],{duration:1900,easing:'ease-in-out',fill:'forwards'});later(end,1900)}
 function act(a,b){
   if(a==='skip'){close(false);return}
   if(a==='close'){closePop();return}
@@ -204,7 +211,7 @@ function act(a,b){
   if(SAY[a]){tip(SAY[a]);return}
   if(a==='next')go(step+1);
   else if(a==='deck'){look('deck');tip('신분증 스캐너는 오른쪽에 있어요. 예시 신분증을 눌러 넣어 보세요.');var c=q('#kzCard');if(c)c.focus({preventScroll:true})}
-  else if(a==='card'){locked=true;b.classList.remove('hot');b.classList.add('in');tip('신분증을 읽고 있어요.');later(function(){look('screen');go(2,'신분증을 읽고 있어요…')},CALM?300:950)}
+  else if(a==='card'){locked=true;b.classList.remove('hot');pushCard(b)}
   else if(a==='mobile')staff('모바일 신분증은');
   else if(a==='noid')staff('신분증이 없으면');
   else if(a==='rescan')setStep(1);
@@ -232,7 +239,7 @@ function open(o){if(el)return;opt=o||{};token++;timers=[];S={c1:false,c2:false,c
   el=document.createElement('div');el.id='kz';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','키오스크 접수 연습');
   el.innerHTML='<div id="kzTop"><span class="n"></span><span class="t"></span><button type="button" data-a="skip">건너뛰기 ✕</button></div>'+
     '<div id="kzStage"><div id="kzM"><div id="kzHead"><div class="cam"></div></div><div id="kzScrBox"><div id="kzScr"></div></div>'+
-    '<div id="kzDeck"><div class="pt"><button type="button" data-a="paper"><span class="lb">출력물 나오는 곳</span><span class="sl"><i></i></span></button><button type="button" data-a="finger"><span class="lb">지문 스캐너</span><span class="sl fp"><i></i></span></button><button type="button" data-a="slot"><span class="lb">신분증 스캐너</span><span class="sl"><i></i></span></button></div>'+
+    '<div id="kzDeck"><div class="pt"><button type="button" data-a="paper"><span class="lb">출력물 나오는 곳</span><span class="sl"><i></i></span></button><button type="button" data-a="finger"><span class="lb">지문 스캐너</span><span class="sl fp"><i></i></span></button><button type="button" data-a="slot"><span class="lb">신분증 스캐너</span><span class="sl slot"><i></i></span></button></div>'+
     '<div class="lo"><button type="button" class="ky" data-a="key" aria-label="숫자 버튼">'+new Array(13).join('<i></i>')+'</button><button type="button" class="rf" data-a="rfid">나라사랑카드</button></div></div><div id="kzStand"></div></div><div id="kzFlash"></div></div>'+
     '<div id="kzBot"><div id="kzTip" aria-live="polite"></div><div class="r"><button type="button" id="kzBack">◀ 뒤로</button><button type="button" id="kzStaff">유인접수 창구 안내</button></div></div>';
   (opt.parent||document.body).appendChild(el);

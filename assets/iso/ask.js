@@ -33,30 +33,30 @@ function maskPII(t){t=t.normalize('NFKC');PII.forEach(function(p){t=t.replace(p[
 /* ---------- 모양 ---------- */
 var css=document.createElement('style');
 css.textContent=[
-'#askTop{display:none;font-size:12px;min-height:32px;padding:3px 9px;background:#2d3878;color:#ffe68a;border:2px solid #ffd23f;border-radius:5px;white-space:nowrap;align-self:center}',
+'#askTop{display:none;font-size:13.2px;min-height:32px;padding:3px 9px;background:#2d3878;color:#ffe68a;border:2px solid #ffd23f;border-radius:5px;white-space:nowrap;align-self:center}',
 '#card:has(.askBtn) #askTop{display:block}',
-'.askBtn{display:block;width:100%;min-height:46px;margin:12px 0 4px;padding:8px;font-size:13px;line-height:1.4;background:#2d3878;color:#ffe68a;border:2px solid #ffd23f;border-radius:5px}',
+'.askBtn{display:block;width:100%;min-height:46px;margin:12px 0 4px;padding:8px;font-size:14.3px;line-height:1.4;background:#2d3878;color:#ffe68a;border:2px solid #ffd23f;border-radius:5px}',
 '#ask{position:absolute;inset:0;z-index:66;background:rgba(10,12,28,.72);display:flex;align-items:flex-end;justify-content:center;color:#fff;touch-action:manipulation;word-break:keep-all;overflow-wrap:anywhere;outline:none}',
-'#ask>.w{width:100%;max-height:calc(100% - 12px - env(safe-area-inset-top));display:flex;flex-direction:column;background:#1b2146;border-top:3px solid #f4f1e8;border-radius:12px 12px 0 0;font-size:14px;line-height:1.65}',
+'#ask>.w{width:100%;max-height:calc(100% - 12px - env(safe-area-inset-top));display:flex;flex-direction:column;background:#1b2146;border-top:3px solid #f4f1e8;border-radius:12px 12px 0 0;font-size:15.4px;line-height:1.65}',
 '#ask .h{flex:none;display:flex;align-items:center;gap:8px;padding:12px 14px 10px;border-bottom:2px solid #2d3878}',
-'#ask .h b{flex:1;font-size:17px;font-weight:400;color:#ffd23f}',
+'#ask .h b{flex:1;font-size:18.7px;font-weight:400;color:#ffd23f}',
 '#ask .s{flex:1;min-height:0;overflow:auto;padding:12px 14px;touch-action:pan-y;-webkit-overflow-scrolling:touch}',
 '#ask .f{flex:none;display:flex;gap:8px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:2px solid #2d3878}',
-'#ask button{font:inherit;font-size:14px;min-height:44px;padding:7px 12px;background:#2d3878;color:#fff;border:2px solid #8a93c0;border-radius:5px;cursor:pointer}',
-'#ask .f button{flex:1;border-color:#f4f1e8}#ask .f .main{flex:2;background:#ffd23f;color:#1b2146;border-color:#fff;font-size:15px}',
+'#ask button{font:inherit;font-size:15.4px;min-height:44px;padding:7px 12px;background:#2d3878;color:#fff;border:2px solid #8a93c0;border-radius:5px;cursor:pointer}',
+'#ask .f button{flex:1;border-color:#f4f1e8}#ask .f .main{flex:2;background:#ffd23f;color:#1b2146;border-color:#fff;font-size:16.5px}',
 '#ask button:focus-visible,#ask textarea:focus-visible,#ask summary:focus-visible{outline:3px solid #8fe3ff;outline-offset:2px}',
-'#ask .at{display:inline-block;font-size:12px;background:#ffd23f;color:#1b2146;border-radius:3px;padding:1px 8px}',
-'#ask h3{font-size:14px;font-weight:400;color:#ffd23f;margin:14px 0 6px}',
+'#ask .at{display:inline-block;font-size:13.2px;background:#ffd23f;color:#1b2146;border-radius:3px;padding:1px 8px}',
+'#ask h3{font-size:15.4px;font-weight:400;color:#ffd23f;margin:14px 0 6px}',
 '#ask details{border-bottom:1px solid #2d3878}#ask summary{cursor:pointer;color:#8fb1ff;padding:9px 0}#ask details p{color:#dfe5ff;padding:0 0 10px}',
-'#ask .k{display:flex;flex-wrap:wrap;gap:6px}#ask .k button{flex:1 1 30%;font-size:13px;line-height:1.35;padding:6px 4px}#ask .k button[aria-checked=true]{background:#ffd23f;color:#1b2146;border-color:#fff}',
-'#ask textarea{display:block;width:100%;height:112px;margin-top:8px;padding:10px;font:inherit;font-size:16px;line-height:1.5;background:#f4f6ff;color:#1b2146;border:2px solid #8fb1ff;border-radius:5px;resize:none;-webkit-user-select:text;user-select:text}',
+'#ask .k{display:flex;flex-wrap:wrap;gap:6px}#ask .k button{flex:1 1 30%;font-size:14.3px;line-height:1.35;padding:6px 4px}#ask .k button[aria-checked=true]{background:#ffd23f;color:#1b2146;border-color:#fff}',
+'#ask textarea{display:block;width:100%;height:112px;margin-top:8px;padding:10px;font:inherit;font-size:17.6px;line-height:1.5;background:#f4f6ff;color:#1b2146;border:2px solid #8fb1ff;border-radius:5px;resize:none;-webkit-user-select:text;user-select:text}',
 '#ask textarea::placeholder{color:#5c678f;opacity:1}',
-'#ask .c{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#c9d3ff;margin-top:4px}#ask .c span:last-child{white-space:nowrap}',
+'#ask .c{display:flex;justify-content:space-between;gap:8px;font-size:13.2px;color:#c9d3ff;margin-top:4px}#ask .c span:last-child{white-space:nowrap}',
 '#ask .bad{margin-top:8px;padding:9px 11px;background:#4a2431;border:2px solid #ff9a9a;border-radius:5px}#ask .bad button{display:block;width:100%;margin-top:7px}',
-'#ask .n{margin-top:12px;padding:10px 12px;background:#262f66;border-radius:5px;font-size:13px;color:#dfe5ff}#ask .n p+p{margin-top:6px}',
-'#ask ol{list-style:none;display:flex;gap:6px;margin:12px 0}#ask ol li{flex:1;background:#262f66;border-radius:5px;padding:9px 4px;text-align:center;font-size:12px;line-height:1.5;color:#c9d3ff}#ask ol li.on{background:#2f7a52;color:#fff}',
-'#ask .q{padding:10px 0;border-bottom:1px solid #2d3878}#ask .q .t{margin:5px 0;white-space:pre-wrap;-webkit-user-select:text;user-select:text}#ask .q .m{display:flex;align-items:center;gap:8px;font-size:12px;color:#c9d3ff}#ask .q .m span{flex:1}',
-'#ask .big{font-size:19px;color:#ffe68a;text-align:center;padding:10px 0 2px}'
+'#ask .n{margin-top:12px;padding:10px 12px;background:#262f66;border-radius:5px;font-size:14.3px;color:#dfe5ff}#ask .n p+p{margin-top:6px}',
+'#ask ol{list-style:none;display:flex;gap:6px;margin:12px 0}#ask ol li{flex:1;background:#262f66;border-radius:5px;padding:9px 4px;text-align:center;font-size:13.2px;line-height:1.5;color:#c9d3ff}#ask ol li.on{background:#2f7a52;color:#fff}',
+'#ask .q{padding:10px 0;border-bottom:1px solid #2d3878}#ask .q .t{margin:5px 0;white-space:pre-wrap;-webkit-user-select:text;user-select:text}#ask .q .m{display:flex;align-items:center;gap:8px;font-size:13.2px;color:#c9d3ff}#ask .q .m span{flex:1}',
+'#ask .big{font-size:20.9px;color:#ffe68a;text-align:center;padding:10px 0 2px}'
 ].join('\n');
 document.head.appendChild(css);
 
