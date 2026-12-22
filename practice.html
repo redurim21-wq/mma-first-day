@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- 접수와 검사 연습 모음 (2026-12-23): 길 안내 없이 kiosk.js, exam_fp.js 의 연습 여섯 가지만 골라서 하는 화면.
+     목록은 아래 LIST. 인성검사·은행 서류·결과서는 몸으로 따라 하는 검사가 아니어서 넣지 않음 -->
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>window.APP={"stage1": true, "ask": false, "survey": "", "count": ""}</script>
+<title>병역 첫날 · 접수와 검사 연습</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0d0f1e;color:#fff;font:15px/1.6 Galmuri11,"Malgun Gothic",sans-serif;word-break:keep-all}
+button{font-family:inherit}
+#game{position:relative;max-width:520px;height:100vh;height:100dvh;margin:0 auto;background:#14172a;overflow:hidden}
+main{height:100%;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+main>*{flex:none}
+h1{font-size:23px;line-height:1.3;color:#ffd23f;font-weight:400}
+.sub{font-size:14px;color:#c9d3ff}
+#go{font-size:19px;min-height:58px;background:#ffd23f;color:#1b2146;border:3px solid #fff;border-radius:8px;cursor:pointer;padding:8px 12px}
+ol{list-style:none;display:flex;flex-direction:column;gap:10px}
+.c{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-size:15px;color:#fff;background:#1b2146;border:2px solid #8a93c0;border-radius:8px;padding:8px 12px 8px 8px;cursor:pointer}
+.c.ok{border-color:#57c98a}
+.th{flex:none;width:92px;height:72px;border-radius:5px;background-color:#e9eef0;background-repeat:no-repeat;overflow:hidden}
+.th svg{display:block;width:100%;height:100%}
+.tx{flex:1;min-width:0}.tx b{display:block;font-size:17px;font-weight:400}.tx small{display:block;font-size:13px;line-height:1.45;color:#c9d3ff}
+.fl{font-size:11px;color:#14172a;background:#aab3dc;border-radius:3px;padding:0 5px;margin-left:5px;vertical-align:2px}
+.st{flex:none;font-size:13px;color:#ffd23f}.c.ok .st{color:#7fe3ac}
+.note{font-size:13px;color:#c9d3ff}
+#back{font-size:15px;min-height:46px;background:#2d3878;color:#fff;border:2px solid #f4f1e8;border-radius:6px;cursor:pointer}
+button:focus-visible{outline:3px solid #8fe3ff;outline-offset:2px}
+</style></head><body>
+<div id="game"><main id="list">
+<h1>접수와 검사 연습</h1>
+<p class="sub">직접 해야 하는 여섯 가지만 모았어요. 실제로 하는 순서대로예요.</p>
+<button type="button" id="go"></button>
+<ol id="items"></ol>
+<p class="note">시범운행 · 비공식 안내예요. 실제 기기와 순서는 조금 다를 수 있으니 현장 직원의 안내를 따라 주세요. 입력한 내용은 저장하지 않아요.</p>
+<button type="button" id="back">◀ 첫 화면으로</button>
+</main></div>
+<script src="assets/iso/kiosk.js?v=20261223f"></script>
+<script src="assets/iso/exam_fp.js?v=20261223f"></script>
+<script>
+(function(){
+'use strict';
+var APP=window.APP||{},$=function(i){return document.getElementById(i)},FP='assets/iso/fp/';
+// k: 연습 종류, bg: 작은 그림 [파일들], sz·at: 그림 크기와 자리
+var LIST=[
+ {k:'kiosk',n:'접수 키오스크',f:'2층',d:'신분증을 넣고 은행을 골라요'},
+ {k:'xray',n:'흉부 X-ray',f:'2층',d:'가슴을 붙이고 숨을 참아요',bg:['xray_man','xray_clean'],sz:'215px',at:'50% 32%'},
+ {k:'blood',n:'채혈',f:'1층',d:'주먹을 쥐고, 끝나면 솜을 눌러요',bg:['blood_fist'],sz:'190px',at:'52% 88%'},
+ {k:'height',n:'신장·체중',f:'3층',d:'등을 기둥에 대고 앞을 봐요',bg:['height_rod','height_man'],sz:'185px',at:'32% 8%'},
+ {k:'bp',n:'혈압',f:'3층',d:'팔을 깊숙이 넣고 가만히 있어요',bg:['bp_side'],sz:'175px',at:'52% 28%'},
+ {k:'eye',n:'시력',f:'3층',d:'턱과 이마를 붙이고 안쪽을 봐요',bg:['eye'],sz:'125px',at:'50% 50%'}];
+var KSVG='<svg viewBox="0 0 92 72" aria-hidden="true"><rect width="92" height="72" fill="#dfe6ee"/><path d="M0 60H92V72H0z" fill="#c3cdd8"/><path d="M40 50H52V64H40z" fill="#8f9bab"/><rect x="32" y="62" width="28" height="5" rx="2" fill="#6f7b8c"/><rect x="24" y="6" width="44" height="46" rx="4" fill="#f7f9fb" stroke="#4b5667" stroke-width="2"/><rect x="29" y="11" width="34" height="26" fill="#2a4d9c"/><rect x="33" y="15" width="26" height="4" fill="#fff"/><rect x="33" y="23" width="11" height="9" fill="#ffd23f"/><rect x="48" y="23" width="11" height="9" fill="#9fc0ff"/><rect x="30" y="42" width="14" height="4" rx="1" fill="#4b5667"/><circle cx="56" cy="44" r="3" fill="#57c98a"/></svg>';
+var done={};try{done=JSON.parse(sessionStorage.getItem('practice')||'{}')||{}}catch(e){}
+function hit(e){if(!APP.count)return;try{new Image().src=APP.count.replace('{e}',encodeURIComponent(e))}catch(x){}} // 화면 이름만 보냄
+var AC=null;
+function beep(f,d,type,vol,at){if(!AC)return;var t=AC.currentTime+(at||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.value=f;
+  g.gain.setValueAtTime(vol||.04,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}
+function tap(){beep(520,.04,'square',.025)}
+function ok(){beep(660,.05,'square',.035);beep(990,.08,'square',.035,.05)}
+function next(){return LIST.filter(function(x){return !done[x.k]})[0]}
+function paint(){
+  $('items').innerHTML=LIST.map(function(x,i){var bg=x.bg?' style="background-image:'+x.bg.map(function(b){return 'url('+FP+b+'.webp?v=20261223f)'}).join(',')+';background-size:'+x.sz+';background-position:'+x.at+'"':'';
+    return '<li><button type="button" class="c'+(done[x.k]?' ok':'')+'" data-k="'+x.k+'"><span class="th"'+bg+'>'+(x.bg?'':KSVG)+'</span><span class="tx"><b>'+(i+1)+'. '+x.n+'<span class="fl">'+x.f+'</span></b><small>'+x.d+'</small></span><span class="st">'+(done[x.k]?'✓ 했어요':'▶')+'</span></button></li>'}).join('');
+  var n=next(),c=LIST.filter(function(x){return done[x.k]}).length;
+  $('go').textContent=!n?'여섯 가지 모두 했어요! 처음부터 다시 ↻':c?'이어서 하기: '+n.n+' ▶':'차례대로 시작하기 ▶'}
+function open(k){if(KIOSK.isOpen||EXAMFP.isOpen)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}
+  tap();$('list').inert=true;
+  var o={parent:$('game'),tap:tap,ok:ok,shutter:function(){beep(1400,.04,'square',.05);beep(700,.07,'square',.05,.07)},beep:function(f,d){beep(f,d,'square',.05)},
+    onClose:function(r){$('list').inert=false;if(r.done){done[k]=1;hit(k==='kiosk'?'kiosk-done':'fp-done-'+k);try{sessionStorage.setItem('practice',JSON.stringify(done))}catch(e){}}
+      paint();if(r.done){$('list').scrollTop=0;$('go').focus({preventScroll:true})}else{var b=document.querySelector('[data-k="'+k+'"]');if(b)b.focus({preventScroll:true})}}};
+  if(k==='kiosk')KIOSK.open(o);else{o.kind=k;EXAMFP.open(o)}}
+$('items').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)open(b.dataset.k)});
+$('go').onclick=function(){var n=next();if(!n){done={};try{sessionStorage.removeItem('practice')}catch(e){}paint();n=LIST[0]}open(n.k)};
+$('back').onclick=function(){if(!APP.stage1&&parent!==window)parent.postMessage('first-day-home','*');else location.href=APP.stage1?'index.html':'worldmap.html'};
+paint();hit('practice');
+})();
+</script>
+</body></html>
