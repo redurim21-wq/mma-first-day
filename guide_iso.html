@@ -109,8 +109,8 @@ button{font:inherit;color:#fff;cursor:pointer}
 </div>
 
 <script src="assets/iso/floors.js?v=20261220c"></script>
-<script src="assets/iso/stops.js?v=20261220c"></script>
-<script src="assets/iso/ask.js?v=20261216a"></script><script src="assets/iso/kiosk.js?v=20261215n"></script>
+<script src="assets/iso/stops.js?v=20261223b"></script>
+<script src="assets/iso/ask.js?v=20261216a"></script><script src="assets/iso/kiosk.js?v=20261215n"></script><script src="assets/iso/exam_fp.js?v=20261223b"></script>
 <script>
 (function(){
 'use strict';
@@ -142,11 +142,13 @@ function hit(e){if(!APP.count)return;try{new Image().src=APP.count.replace('{e}'
 var IMG={};
 function img(src){if(IMG[src])return IMG[src];var i=new Image();i.src=src;IMG[src]=i;return i}
 var FV='?v=20261220c'; /* 층 그림을 고치면 바꿀 것 (tools/wc_stair_elev.py 등) */
-['f1','f2','f3'].forEach(function(f){img(A+f+'_base.webp');img(A+f+'_atlas.webp'+FV);img(A+f+'_under.webp?v=20261220a');img(A+f+'_annex.webp?v=20261221a')});
+['f1','f2','f3'].forEach(function(f){img(A+f+'_base.webp');img(A+f+'_atlas.webp'+FV);img(A+f+'_under.webp?v=20261220a');img(A+f+'_annex.webp?v=20261221e')});
 /* 바깥 땅(ground.webp, 바닥 칸에 무늬를 맞춘 반복 그림)과 층 두께·그림자(f*_under.webp): game_assets/tools/ground_tile.py 로 만듦 (2026-12-20) */
 var GROUND=img(A+'ground.webp?v=20261220a'),groundPat=null;
 /* 정문 앞 4차로 도로·인도·횡단보도, 왼쪽 위 주차장 (위성사진 배치를 따름, 세 층 같이 씀): game_assets/tools/annex_roof.py (2026-12-21) */
-var ROAD=img(A+'road.webp?v=20261221c');
+var ROAD=img(A+'road.webp?v=20261221e');
+/* 층마다 땅이 바닥보다 얼마나 아래인지(px): 1층은 도로 높이, 2층은 정문 바깥 계단만큼, 3층은 한 층 더 (annex_roof.py 의 DROP 과 같게) */
+var DROP={f1:0,f2:56,f3:137};
 var HV='?v=20261210j';var FR=['idle','walk1','walk2','walk3','walk4'];
 ['hero_casual','hero_exam','npc_doc','npc_guard','npc_staff_m','npc_staff_f','npc_staff_f2','npc_staff_f3','npc_exam','npc_exam2','npc_exam3','npc_casual'].forEach(function(k){['fr','br'].forEach(function(v){FR.forEach(function(f){img(A+'hero/'+k+'_'+v+'_'+f+'.png'+HV)})})});
 
@@ -238,7 +240,7 @@ function resize(){gw=game.clientWidth;gh=game.clientHeight;dpr=Math.min(2,window
 function cardH(){var c=$('card');return c.hidden?0:c.offsetHeight+10}
 function viewArea(){var t=TOP+8,b=gh-cardH();return {t:t,h:Math.max(120,b-t)}}
 function focusZ(){return clamp(gw/560,.55,1)}
-function overview(){var bb=FL[ST.view].bbox,va=viewArea(),z=Math.min(gw/(bb[2]-bb[0]+30),va.h/(bb[3]-bb[1]+30));
+function overview(){var b0=FL[ST.view].bbox,bb=[b0[0],b0[1],b0[2],b0[3]+(DROP[ST.view]||0)*.6],va=viewArea(),z=Math.min(gw/(bb[2]-bb[0]+30),va.h/(bb[3]-bb[1]+30));
   return {z:z,x:(bb[0]+bb[2])/2*z-gw/2,y:(bb[1]+bb[3])/2*z-(va.t+va.h/2)}}
 function minZ(){return overview().z*.9}
 function camUpdate(snap){
@@ -270,10 +272,11 @@ var fx=[];
 function draw(now){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#14172a';ctx.fillRect(0,0,gw,gh);
   cur=FL[ST.view];var z=cam.z;ctx.setTransform(dpr*z,0,0,dpr*z,-cam.x*dpr,-cam.y*dpr);ctx.imageSmoothingEnabled=z<1;
-  var base=IMG[A+ST.view+'_base.webp'],at=IMG[A+ST.view+'_atlas.webp'+FV],under=IMG[A+ST.view+'_under.webp?v=20261220a'],annex=IMG[A+ST.view+'_annex.webp?v=20261221a'];
+  var base=IMG[A+ST.view+'_base.webp'],at=IMG[A+ST.view+'_atlas.webp'+FV],under=IMG[A+ST.view+'_under.webp?v=20261220a'],annex=IMG[A+ST.view+'_annex.webp?v=20261221e'];
   if(!groundPat&&GROUND.naturalWidth)groundPat=ctx.createPattern(GROUND,'repeat');
-  if(groundPat){ctx.fillStyle=groundPat;ctx.fillRect(Math.floor(cam.x/z)-2,Math.floor(cam.y/z)-2,gw/z+4,gh/z+4)}
-  if(ROAD.naturalWidth)ctx.drawImage(ROAD,-800,0);
+  var dp=DROP[ST.view]||0;
+  if(groundPat){ctx.save();ctx.translate(0,dp);ctx.fillStyle=groundPat;ctx.fillRect(Math.floor(cam.x/z)-2,Math.floor(cam.y/z)-2-dp,gw/z+4,gh/z+4);ctx.restore()}
+  if(ROAD.naturalWidth)ctx.drawImage(ROAD,-800,dp);
   if(under&&under.naturalWidth)ctx.drawImage(under,0,0);
   /* 층에서 그리지 않은 자리(화장실·계단실·사무실)를 덮는 지붕 + 건물 뒤 나무: game_assets/tools/annex_roof.py */
   if(annex&&annex.naturalWidth)ctx.drawImage(annex,0,0);
@@ -376,15 +379,25 @@ function paintCard(){var c=$('card');c.classList.remove('fold');$('cFold').textC
   $('cNum').textContent=(i+1)+' / '+STOPS.length+' · '+FNAME[s.f];$('cName').textContent=s.name;
   var h='<div class="desc">'+esc(s.desc)+'</div>';
   if(s.kiosk)h+='<button type="button" class="kioskBtn" id="kioskBtn">'+(kioskDone?'✓ 키오스크 다시 해 보기':'키오스크 미리 해 보기 ▶')+'</button>';
+  if(s.fp&&window.EXAMFP)h+='<button type="button" class="kioskBtn" id="fpBtn">'+(fpDone[s.fp]?'✓ 1인칭으로 다시 해 보기':'1인칭으로 미리 해 보기 ▶')+'</button>';
   if(s.say)h+='<div class="say">'+esc(s.say)+'</div>';
   if(s.todo&&s.todo.length)h+='<ul>'+s.todo.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>';
   if(s.only)h+='<div class="only">'+esc(s.only)+'</div>';
   if(s.warn)h+='<div class="warn">⚠ '+esc(s.warn)+'</div>';
   (s.faq||[]).forEach(function(q){h+='<details><summary>'+esc(q[0])+'</summary>'+esc(q[1])+'</details>'});
-  $('cBody').innerHTML=h;$('cBody').scrollTop=0;if(s.kiosk)$('kioskBtn').addEventListener('click',openKiosk);
+  $('cBody').innerHTML=h;$('cBody').scrollTop=0;if(s.kiosk)$('kioskBtn').addEventListener('click',openKiosk);if(s.fp&&window.EXAMFP)$('fpBtn').addEventListener('click',function(){openFP(s.fp)});
   if(APP.ask!==false)ASK.mount({body:$('cBody'),head:$('cHead'),parent:$('game'),place:'병역판정검사장',no:i+1,stop:s.name,faq:s.faq});
   $('bNext').textContent=s.btn?s.btn+' ▶':(i===STOPS.length-1?'마치기':'다음 ▶');
   $('prog').textContent=(i+1)+' / '+STOPS.length}
+/* 검사 5가지 1인칭 연습 (assets/iso/exam_fp.js, 2026-12-21): 흉부 X-ray·채혈·신장체중·혈압·시력. 키오스크처럼 다가간 뒤 열고, 닫으면 걷던 자리로 */
+var fpDone={};
+async function openFP(kind){if(!playing||busy||EXAMFP.isOpen||KIOSK.isOpen)return;busy=true;route=null;ST.goal=-1;tapSnd();
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!calm){var p=P(hero.gx,hero.gy),z=2.4;setMode('free');tgt.z=z;tgt.x=p[0]*z-gw/2;tgt.y=(p[1]-90)*z-gh*.42;await wait(520)}
+  $('top').inert=$('card').inert=true;
+  EXAMFP.open({kind:kind,parent:game,tap:tapSnd,ok:okSnd,beep:function(f,d){beep(f,d,'square',.05)},
+    onClose:function(r){$('top').inert=$('card').inert=false;busy=false;if(r.done){fpDone[kind]=true;hit('fp-done-'+kind)}setMode('follow');if(calm)camUpdate(true);paintCard();var b=$('fpBtn');if(b)b.focus({preventScroll:true});
+      if(r.done)toast('연습 완료!','검사장에서도 이 순서대로 하면 돼요.')}})}
 /* 접수 키오스크 1인칭 연습 (assets/iso/kiosk.js): 키오스크로 다가간 뒤 열고, 닫으면 걷던 자리로 */
 var kioskDone=false;
 async function openKiosk(){if(!playing||busy||KIOSK.isOpen)return;busy=true;route=null;ST.goal=-1;tapSnd();
@@ -488,7 +501,7 @@ function tapAt(cx,cy){if(busy)return;var r=game.getBoundingClientRect(),sx=cx-r.
   ST.goal=-1;if(ST.idx>=0)paintCard();if(mode==='overview')setMode('follow');walkTo(g[0],g[1]);
   var ah=STOPS.findIndex(function(s,i){return i>nextAllowed()&&s.f===ST.f&&Math.hypot(s.at[0]-g[0],s.at[1]-g[1])<1.6});if(ah>=0)skipWarn(ah)}   // 직접 걸어서 뒤 단계 자리로 가면 주의만 줌
 var KD={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
-addEventListener('keydown',function(e){if(KIOSK.isOpen)return;if(document.activeElement&&document.activeElement.id==='kioskBtn'&&(e.key===' '||e.key==='Enter'))return;var d=KD[e.key];if(d){e.preventDefault();keys[d]=true;return}
+addEventListener('keydown',function(e){if(KIOSK.isOpen||(window.EXAMFP&&EXAMFP.isOpen))return;if(document.activeElement&&document.activeElement.id==='fpBtn'&&(e.key===' '||e.key==='Enter'))return;if(document.activeElement&&document.activeElement.id==='kioskBtn'&&(e.key===' '||e.key==='Enter'))return;var d=KD[e.key];if(d){e.preventDefault();keys[d]=true;return}
   if(e.key===' '||e.key==='Enter'){e.preventDefault();if(e.repeat)return;if(!playing){start();return}if(TR){endTransform();return}if(!$('list').hidden){$('list').hidden=true;return}$('bNext').click()}
   if(e.key==='Escape'){$('list').hidden=true}});
 addEventListener('keyup',function(e){var d=KD[e.key];if(d)keys[d]=false});
