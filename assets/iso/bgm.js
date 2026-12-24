@@ -18,7 +18,8 @@ function tick(){if(document.hidden||performance.now()-seen>1200){hold();return}i
   while(next<AC.currentTime+.6){var k=step%64,c=CH[k>>3],b=k&7;if(b===0||b===4)note(c[0]-(b?-7:0),next,T*3.4,'triangle',.085);
     note(c[1+[0,1,2,1,0,1,2,1][b]],next,T*1.1,'sine',.04);if(ME[k])note(ME[k],next,T*1.9,'triangle',.05);step++;next+=T}}
 function paint(){btn.classList.toggle('off',!on);btn.setAttribute('aria-pressed',on);btn.title=on?'배경음악 끄기':'배경음악 켜기'}
-window.BGM={init:function(ac,b,fn){if(!ac||AC)return;AC=ac;btn=b;busy=fn;try{on=localStorage.getItem('bgm')!=='off'}catch(e){}
+window.BGM={init:function(ac,b,fn){if(!ac||AC)return;AC=ac;btn=b;busy=fn;on=!(window.APP&&APP.stage1);try{var v=localStorage.getItem('bgm');if(v)on=v!=='off'}catch(e){} // 검사장 대기실에서 여는 적극행정용은 소리를 끈 채 시작 (2026-12-25)
+  
   out=AC.createGain();out.gain.value=0;var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;out.connect(lp);lp.connect(AC.destination);
   btn.addEventListener('click',function(){on=!on;try{localStorage.setItem('bgm',on?'on':'off')}catch(e){}paint();tick()});paint();beat();setInterval(tick,200);
   document.addEventListener('visibilitychange',function(){if(document.hidden)hold();else back()});['pagehide','freeze'].forEach(function(n){addEventListener(n,hold);document.addEventListener(n,hold)});addEventListener('pageshow',back)},

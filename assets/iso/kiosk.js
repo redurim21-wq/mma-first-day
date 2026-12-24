@@ -127,19 +127,19 @@ function btn(act,label,cls,hot,style){return '<button type="button" data-a="'+ac
 function face(){return '<span class="kzFace"><img src="'+FACE+'" alt=""></span>'}
 var CANCEL=btn('cancel','✕ 취소','kb g');
 var VIEW=[
-function(){return {tip:'화면 가운데의 ‘접수’ 버튼을 눌러 보세요.',
+function(){return {tip:'‘접수’를 눌러요.',
   b:'<div class="sp"></div><h2>신체검사 등록</h2><p>신규대상자 · 재검대상자<br>아래 ‘접수’ 버튼을 눌러 주세요</p><div class="sp"></div>'+btn('next','접수','kbig',1)+'<div class="sp"></div>'}},
-function(){return {tip:'주민등록증이나 운전면허증을 준비하고, ‘신분증 넣으러 가기’를 눌러 보세요.',
+function(){return {tip:'신분증을 준비하고 ‘신분증 넣으러 가기’를 눌러요.',
   b:'<div class="sp"></div><h2>주민등록증 또는<br>운전면허증을 넣어 주세요</h2><div class="kz3"><span class="y"><b>○ 돼요</b>주민등록증<br>운전면허증</span><span><b>✕ 안 돼요</b>여권 · 자격증<br>학생증</span></div>'+btn('deck','▼ 신분증 넣으러 가기','kb',1,'flex:none;width:90%')+'<div class="sp"></div>',
   f:CANCEL+btn('mobile','모바일 신분증','kb sm')+btn('noid','신분증 없음','kb sm')}},
-function(){return {tip:'화면에 나온 정보가 내 것이 맞는지 보고 ‘정보가 맞습니다’를 눌러요.',
+function(){return {tip:'내 정보가 맞는지 보고 눌러요.',
   b:'<div class="sp"></div><h2>정보가 맞으면<br>‘정보가 맞습니다’를<br>눌러 주세요</h2><div class="kzId">'+face()+'<dl><dt>이름</dt><dd>예*시</dd><dt>주민등록번호</dt><dd>****** - *******</dd></dl></div>'+btn('rescan','스캔 재시도','kp')+'<div class="sp"></div>',
   f:CANCEL+btn('next','○ 정보가 맞습니다','kb',1)}},
-function(){return {tip:'오늘 검사받는 사람으로 확인됐어요. ‘확인’을 눌러요.',
+function(){return {tip:'‘확인’을 눌러요.',
   b:'<div class="sp"></div><h2>오늘 검사대상자입니다</h2><div class="kzGo">예*시<br>병역판정검사 대상자</div><p>신체검사 등록을 하려면<br>확인을 눌러 주세요</p><div class="sp"></div>',
   f:CANCEL+btn('next','○ 확인','kb',1)}},
 function(){var n=!S.c1?0:!S.bank?1:!S.c2?2:!S.c3?3:4;
-  var t=['먼저 생체정보 수집·이용 ‘동의’를 눌러요. 동의하지 않으면 유인접수 창구로 가면 돼요.','나라사랑카드를 만들 은행을 하나 골라요. 미리 정하고 오면 금방 끝나요.','은행을 고르면 동의 칸이 새로 나와요. ‘나라사랑카드 발급 동의’를 눌러요.','이어서 ‘개인정보 제3자 제공 동의’를 눌러요.','다 골랐어요. ‘확인’을 눌러요. 은행 서류는 나중에 써요.'][n];
+  var t=['생체정보 ‘동의’를 눌러요. 원하지 않으면 유인접수 창구로 가요.','은행을 하나 골라요.','‘나라사랑카드 발급 동의’를 눌러요.','이어서 ‘개인정보 제3자 제공 동의’를 눌러요.','‘확인’을 눌러요. 은행 서류는 나중에 써요.'][n];
   return {tip:t,
   b:'<div class="kzRow"><span>1) 생체정보 수집·이용 <em>(필수)</em></span>'+btn('doc','원문<br>보기','kp w')+btn('c1',(S.c1?'✓ ':'')+'동의<br>(필수)','kp'+(S.c1?' on':''),n===0)+'</div><p class="kzNote">동의하지 않는 경우 유인접수대로 이동해 주세요.</p><div class="kzHr"></div>'+
     '<div class="kzRow"><span>2) 나라사랑카드 발급 <em>(선택)</em></span>'+btn('benefit','혜택보기','kp w')+'</div><p class="kzNote">병역이행 때 신분 확인, 여비·급여 지급 등에 써요. 카드 발급은 필수가 아닙니다.</p>'+
@@ -148,13 +148,13 @@ function(){var n=!S.c1?0:!S.bank?1:!S.c2?2:!S.c3?3:4;
   f:CANCEL+btn('agree','○ 확인','kb'+(n<4?' off':''),n===4)}},
 function(){var full=S.num===PHONE.length,d=PHONE.slice(0,S.num).replace(/^(\d{3})(\d{0,4})(\d{0,4})$/,function(_,a,b,c){return [a,b,c].filter(Boolean).join(' ')});
   var k='';['1','2','3','4','5','6','7','8','9','','0',''].forEach(function(x){k+=x?btn('num',x,'kp'):'<span></span>'});
-  return {tip:full?'번호를 다 넣었어요. ‘확인’을 눌러요.':'숫자를 누르거나 ‘예시 번호 넣기’를 눌러요. 무엇을 눌러도 예시 번호만 들어가요.',
-  b:'<h2>핸드폰 번호를<br>입력해 주세요</h2><div class="kzNum">'+(d||'&nbsp;')+'</div>'+btn('fill','예시 번호 넣기','kp',!full)+'<div class="kzPad">'+k+'</div><p>연습이라 실제 번호는 받지 않아요.</p>',
+  return {tip:full?'번호를 다 넣었어요. ‘확인’을 눌러요.':'‘예시 번호 넣기’를 눌러요. 실제 번호는 받지 않아요.',
+  b:'<h2>핸드폰 번호를<br>입력해 주세요</h2><div class="kzNum">'+(d||'&nbsp;')+'</div>'+btn('fill','예시 번호 넣기','kp',!full)+'<div class="kzPad">'+k+'</div>',
   f:CANCEL+btn('del','← 지우기','kb sm')+btn('phone','○ 확인','kb'+(full?'':' off'),full)}},
-function(){return {tip:'안경과 모자는 벗고 앞머리는 넘겨요. 준비됐으면 ‘촬영’을 눌러요. 연습에서는 카메라가 켜지지 않아요.',
+function(){return {tip:'안경과 모자를 벗고 ‘촬영’을 눌러요. 연습이라 카메라는 켜지지 않아요.',
   b:'<h2>사진 촬영을 시작하겠습니다<br>준비가 되면 촬영을 눌러 주세요</h2><div class="kzView"><img src="'+FACE+'" alt="예시 인물"></div><div class="kz3"><span><b>✕</b>안경</span><span><b>✕</b>앞머리</span><span><b>✕</b>모자</span></div>',
   f:CANCEL+btn('shoot','○ 촬영','kb',1)}},
-function(){return {tip:'접수가 끝났어요. ‘메인화면’을 누르면 걷던 자리로 돌아가요.',
+function(){return {tip:'접수가 끝났어요. ‘메인화면’을 눌러요.',
   b:'<div class="sp"></div><div class="kzOk">✓</div><h2>등록이 완료되었습니다</h2><div class="kzGo">인성검사장 내 자리로<br>가세요</div><p>고른 은행: '+(bankName()||'-')+'<br>은행 서류는 인성검사를 마친 뒤 써요.</p><div class="sp"></div>',
   f:btn('print','프린팅하기','kb off')+btn('finish','메인화면','kb',1)}}
 ];
@@ -167,6 +167,11 @@ function paint(keep){var bd=q('#kzScr .bd'),top=keep&&bd?bd.scrollTop:0,v=VIEW[s
   var h=q('#kzScr .hot');if(!h)return;
   if(keep&&bd.contains(h)){var a=h.getBoundingClientRect(),b=bd.getBoundingClientRect();if(a.bottom>b.bottom-8)bd.scrollTop+=a.bottom-b.bottom+16;else if(a.top<b.top+8)bd.scrollTop-=b.top-a.top+16}
   if(document.activeElement===document.body||!el.contains(document.activeElement))h.focus({preventScroll:true})}
+/* 은행 영상을 열 때 하던 단계를 기억해 둠. 영상을 보는 동안 휴대전화가 이 화면을 닫거나 같은 창에서 영상이 열려도, 돌아오면 이어서 함 (2026-12-25) */
+var KEEP='kzAt';
+function keep(){try{localStorage.setItem(KEEP,JSON.stringify({t:Date.now(),step:step,S:S,page:location.pathname.split('/').pop()}))}catch(e){}}
+function drop(){try{localStorage.removeItem(KEEP)}catch(e){}}
+function saved(){try{var k=JSON.parse(localStorage.getItem(KEEP)||'null');return k&&Date.now()-k.t<36e5&&k.step>=0&&k.step<STEPS.length?k:null}catch(e){return null}}
 function setStep(i){step=i;locked=false;
   el.classList.remove('shoot');var r=q('#kzReady');if(r)r.remove();closePop();resetCard();look('screen');paint()}
 function go(i,msg){locked=true;var d=document.createElement('div');d.id='kzLoad';d.textContent=msg||'잠시만 기다려 주세요…';
@@ -181,7 +186,7 @@ function pop(h,label){closePop();popBack=document.activeElement;var p=document.c
   q('#kzStage').appendChild(p);q('#kzM').inert=true;var f=p.querySelector('.hot')||p.querySelector('button,a');if(f)f.focus({preventScroll:true})}
 function closePop(){var p=q('.kzPop');if(!p)return false;p.remove();q('#kzM').inert=false;if(popBack&&el.contains(popBack))popBack.focus({preventScroll:true});return true}
 function staff(lead){pop('<h3 style="font-size:20.9px;font-weight:400">유인접수 창구</h3><p style="font-size:16.5px;line-height:1.7">'+(lead?lead+'<br>':'')+'키오스크 옆 유인접수 창구에서<br>직원이 접수를 도와줘요.</p><p style="font-size:14.3px;line-height:1.7;color:#46507c">신분증이 없거나 모바일 신분증만 있을 때<br>생체정보 수집에 동의하지 않을 때<br>키오스크가 어려울 때</p><div class="r">'+btn('close','연습 계속하기','kb sm')+btn('skip','연습 마치기','kb g sm')+'</div>','유인접수 창구 안내')}
-function benefit(){pop('<h3 style="font-size:20.9px;font-weight:400">은행별 혜택 영상</h3><p style="font-size:15.4px;line-height:1.6">각 은행의 공식 유튜브 영상이<br>새 창에서 열려요.</p>'+
+function benefit(){pop('<h3 style="font-size:20.9px;font-weight:400">은행별 혜택 영상</h3><p style="font-size:15.4px;line-height:1.6">은행 공식 영상이 새 창에서 열려요.<br>보고 돌아오면 이어서 할 수 있어요.</p>'+
   BANKS.map(function(b){return '<a href="'+b.video+'" target="_blank" rel="noopener noreferrer" class="kb" style="width:100%;flex:none;display:flex;align-items:center;justify-content:center;text-decoration:none">'+b.name+' 나라사랑카드 ▶</a>'}).join('')+
   '<p style="font-size:13.2px;line-height:1.6;color:#46507c">특정 은행을 추천하지 않아요. 혜택은 바뀔 수 있으니 은행에서 다시 확인하세요.</p><div class="r">'+btn('close','닫기','kb g')+'</div>','은행별 혜택 영상')}
 function shoot(){locked=true;el.classList.add('shoot');look('camera');tip('위쪽 카메라를 바라봐요.');
@@ -210,7 +215,7 @@ function act(a,b){
   snd('tap');
   if(SAY[a]){tip(SAY[a]);return}
   if(a==='next')go(step+1);
-  else if(a==='deck'){look('deck');tip('신분증 스캐너는 오른쪽에 있어요. 예시 신분증을 눌러 넣어 보세요.');var c=q('#kzCard');if(c)c.focus({preventScroll:true})}
+  else if(a==='deck'){look('deck');tip('예시 신분증을 눌러 오른쪽 스캐너에 넣어요.');var c=q('#kzCard');if(c)c.focus({preventScroll:true})}
   else if(a==='card'){locked=true;b.classList.remove('hot');pushCard(b)}
   else if(a==='mobile')staff('모바일 신분증은');
   else if(a==='noid')staff('신분증이 없으면');
@@ -247,6 +252,7 @@ function open(o){if(el)return;opt=o||{};token++;timers=[];S={c1:false,c2:false,c
     if(!b){if(!locked&&!q('.kzPop')&&e.target.closest('#kzM'))tip('노란 테두리가 있는 곳을 눌러 보세요.');return}
     if(b.id==='kzBack'){snd('tap');back();return}
     if(b.id==='kzStaff'){if(!locked){snd('tap');staff()}return}
+    if(b.tagName==='A'){keep();return}
     if(b.dataset.a)act(b.dataset.a,b)});
   el.addEventListener('keydown',function(e){e.stopPropagation();
     if(e.key==='Escape'){if(q('.kzPop'))back();else close(false);return}
@@ -255,6 +261,7 @@ function open(o){if(el)return;opt=o||{};token++;timers=[];S={c1:false,c2:false,c
   addEventListener('resize',onResize);addEventListener('popstate',onPop);
   if(window.ResizeObserver){var ro=new ResizeObserver(onResize);ro.observe(q('#kzStage'))} // 안내 글 줄 수가 바뀌어도 기기 화면을 다시 맞춤
   try{history.pushState({kiosk:1},'');pushed=true}catch(e){pushed=false}
+  var kp=saved();if(kp){drop();S=kp.S;step=kp.step;look('screen',true);paint();stageH=q('#kzStage').clientHeight+q('#kzStage').clientWidth*1e4;el.classList.add('on');locked=false;benefit();return}
   look('far',true);paint();stageH=q('#kzStage').clientHeight+q('#kzStage').clientWidth*1e4;tip('접수 키오스크 앞에 섰어요.');void el.offsetWidth;el.classList.add('on');
   later(function(){look('screen');snd('ok')},CALM?60:1000);
   later(function(){locked=false;tip(VIEW[0]().tip)},CALM?80:1650)}
@@ -262,10 +269,10 @@ var stageH=0;
 function onResize(){if(!el)return;var h=q('#kzStage').clientHeight+q('#kzStage').clientWidth*1e4;if(h!==stageH){stageH=h;look(view,true)}}
 function onPop(){if(!el)return;pushed=false; // 휴대전화의 '뒤로'도 한 단계씩
   if(back()){try{history.pushState({kiosk:1},'');pushed=true}catch(e){}}else close(false)}
-function close(done){if(!el)return;token++;timers.forEach(clearTimeout);var r={done:!!done,bank:done?bankName():''},e=el,o=opt;
+function close(done){if(!el)return;drop();token++;timers.forEach(clearTimeout);var r={done:!!done,bank:done?bankName():''},e=el,o=opt;
   removeEventListener('resize',onResize);removeEventListener('popstate',onPop);
   el=null;S=null;if(pushed){pushed=false;try{history.back()}catch(x){}}
   e.inert=true;e.classList.remove('on');setTimeout(function(){e.remove()},CALM?0:300);
   if(o.onClose)o.onClose(r)}
-window.KIOSK={open:open,close:close,get isOpen(){return !!el}};
+window.KIOSK={open:open,close:close,saved:saved,get isOpen(){return !!el}};
 })();

@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>병역 첫날 · 병역판정검사 미리 보기 (시범운행)</title>
-<meta name="description" content="부산지방병무청 병역판정검사장의 검사 순서를 휴대전화로 미리 보는 시범운행 안내 화면이에요. 비공식이에요.">
+<meta name="description" content="부산울산지방병무청 병역판정검사장의 검사 순서를 휴대전화로 미리 보는 시범운행 안내 화면이에요. 비공식이에요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box;margin:0;padding:0}
@@ -17,47 +17,49 @@ h1{font-size:28px;line-height:1.2;color:#ffd23f;font-weight:400}
 a.b,button.b{display:block;width:100%;text-align:left;font:inherit;color:#fff;text-decoration:none;background:#1b2146;border:3px solid #f4f1e8;border-radius:8px;padding:12px 14px;cursor:pointer}
 .b b{display:block;font-size:18px;font-weight:400}.b span{display:block;font-size:13px;color:#c9d3ff}
 .b.main{background:#ffd23f;color:#1b2146;border-color:#fff;padding:18px 14px}.b.main b{font-size:22px}.b.main span{color:#2d3878}
-a.b:focus-visible,button:focus-visible{outline:3px solid #8fe3ff;outline-offset:3px}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+details.b{display:block;width:100%;background:#1b2146;border:3px solid #5cc8f5;border-radius:8px;padding:12px 14px}details.b ul{list-style:none;margin-top:8px}details.b li{padding:7px 0;border-top:1px dashed #4a5596}details.b li i{display:inline-block;font-style:normal;font-size:13px;background:#5cc8f5;color:#0c2340;border-radius:3px;padding:0 7px;margin-right:7px}details.b p{font-size:13px;color:#c9d3ff;margin-top:6px}
+.note a,details.b a{color:#8fe3ff}
+a.b:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #8fe3ff;outline-offset:3px}
 .note{font-size:13px;color:#c9d3ff;background:#1b2146;border:2px solid #2d3878;border-radius:6px;padding:10px 12px}
-.sv{font-size:15px;min-height:48px;background:#2d3878;color:#fff;border:2px solid #8a93c0;border-radius:6px;font-family:inherit;cursor:pointer}
-.sv:disabled{opacity:.55;cursor:default}
 #order h2{font-size:19px;font-weight:400;color:#ffd23f}
 #order h3{font-size:16px;font-weight:400;color:#ffd23f;margin-top:4px}
 #order .g{background:#1b2146;border:2px solid #2d3878;border-radius:8px;padding:12px}
-#order .g>p{font-size:13px;color:#c9d3ff;margin:2px 0 8px}
-#order ol{list-style:none}#order li{display:flex;gap:10px;padding:7px 0;border-top:1px dashed #2d3878}
+#order .g>p{font-size:14px;color:#c9d3ff;margin:2px 0 8px}
+#order ol{list-style:none}#order li{border-top:1px dashed #2d3878}#order li a{display:flex;gap:10px;align-items:center;min-height:48px;padding:7px 0;color:#fff;text-decoration:none}#order li div{flex:1}#order li u{text-decoration:none;color:#8fe3ff;font-size:12px}#order li a:focus-visible{outline:3px solid #8fe3ff}
 #order li i{flex:none;width:28px;height:28px;border-radius:50%;background:#f4f1e8;color:#14172a;font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center}
-#order li small{display:block;font-size:12px;color:#c9d3ff}#order li em{display:block;font-style:normal;font-size:12px;color:#8fe3ff}
+#order li small{display:block;font-size:14px;color:#c9d3ff}#order li em{display:block;font-style:normal;font-size:12px;color:#8fe3ff}
 #order .fl{font-size:11px;color:#14172a;background:#8a93c0;border-radius:3px;padding:0 5px;margin-left:4px;vertical-align:1px}
 .back{font:inherit;font-size:15px;min-height:46px;background:#2d3878;color:#fff;border:2px solid #f4f1e8;border-radius:6px;cursor:pointer}
 </style></head><body>
 <main id="home">
 <span class="badge">시범운행 · 비공식</span>
-<div class="hd"><img src="assets/iso/hero/hero_casual_fr_idle.png" alt=""><div><h1>병역 첫날</h1><p class="sub">부산지방병무청<br>병역판정검사 미리 보기</p></div></div>
-<a class="b main" href="guide_iso.html?go=1"><b>전체 미리 걸어 보기 ▶</b><span>검사장 1~3층, 26곳을 차례로 따라가요.</span></a>
-<a class="b" href="practice.html"><b>접수와 검사만 연습하기</b><span>키오스크, X-ray, 채혈, 신장·체중, 혈압, 시력 중에 골라서 해 봐요.</span></a>
-<button class="b" type="button" id="showOrder"><b>오늘 검사 순서 한눈에 보기</b><span>무엇을 어떤 순서로 하는지 목록으로 봐요.</span></button>
-<p class="note">공식 서비스가 아닌 시범운행 안내예요. 실제 절차와 다를 수 있으니 현장 직원의 안내를 따라 주세요. 이름이나 연락처 같은 개인정보는 받지 않아요.</p>
-<button class="sv" type="button" id="survey"></button>
+<div class="hd"><img src="assets/iso/hero/hero_casual_fr_idle.png" alt=""><div><h1>병역 첫날</h1><p class="sub">부산울산지방병무청<br>병역판정검사 미리 보기</p></div></div>
+<a class="b main" href="guide_iso.html?go=1"><b>전체 미리 걸어 보기 ▶</b><span id="walkTxt">검사장 26곳을 차례로 따라가요.</span></a>
+<a class="b" href="guide_iso.html?quick=1"><b>1분 만에 훑어보기</b><span>26곳을 저절로 넘기며 짧게 보여 줘요.</span></a>
+<a class="b" href="practice.html"><b>접수와 검사만 연습하기</b><span>키오스크부터 시력까지 여섯 가지를 해 봐요.</span></a>
+<button class="b" type="button" id="showOrder"><b>지금 있는 곳부터 보기</b><span>검사 순서 목록에서 골라요.</span></button>
+<details class="b" id="bring"><summary><b>오기 전에 챙길 것</b><span>신분증은 꼭! 눌러서 확인해요.</span></summary>
+<ul><li><i>모두</i>사진이 있는 신분증 (주민등록증, 운전면허증, 여권 등)</li><li><i>있으면</i>자격증이나 면허증</li><li><i>아픈 곳이 있으면</i>병무청 지정병원에서 3개월 안에 받은 병무용진단서</li><li><i>눈이 나쁘면</i>렌즈보다 안경이 편해요. 시력은 벗고 재요.</li></ul>
+<p>병무청 누리집 안내를 2026년 12월 25일에 확인했어요. 병마다 필요한 서류가 달라요. <a href="https://www.mma.go.kr/contents.do?mc=mma0000975" target="_blank" rel="noopener">누리집에서 확인하기</a></p></details>
+<p class="note">비공식 시범 안내라 실제와 다를 수 있어요. 현장 직원의 안내를 따라 주세요. 개인정보는 받지 않아요.<br>급한 문의: 병무민원상담 <a href="tel:1588-9090">1588-9090</a> (평일 9~18시)</p>
 </main>
 <main id="order" hidden>
 <h2>오늘 검사 순서</h2>
-<p class="sub">보통 2시간 30분에서 3시간 걸려요. 그날 인원에 따라 달라질 수 있어요.</p>
+<p class="sub">지금 있는 곳을 누르면 거기부터 보여 드려요.<br>보통 2시간 30분에서 3시간 걸려요. 그날 인원에 따라 달라질 수 있어요.</p>
 <div id="groups"></div>
 <button class="back" type="button" id="hideOrder">◀ 첫 화면으로</button>
 </main>
 <script src="assets/iso/stops.js"></script>
 <script>
 (function(){
-var APP={"stage1": true, "ask": false, "survey": "", "count": ""},ORDER=[["도착과 접수", "2층 입구에서 소지품 검색을 받고 번호표를 뽑은 뒤, 키오스크에서 접수해요.", 1, 5], ["조별로 불려 나가요", "인성검사 중에 약 20명씩 이름이 불리면, 옷을 갈아입고 X-ray와 1층 검사를 다녀와요.", 6, 11], ["내 자리로 돌아와서", "하던 인성검사를 마치고, 고른 은행에 서류를 낸 뒤 내 자리에서 3층 호출을 기다려요.", 12, 14], ["3층 검사와 판정", "조별로 3층에 올라가 정해진 순서대로 돌아요. 진료과는 해당하는 곳만 가요.", 15, 24], ["마무리", "2층으로 내려와 원래 옷으로 갈아입고 나가요.", 25, 26]],FN={f1:'1층',f2:'2층',f3:'3층'};
+var APP={"stage1": true, "ask": "", "survey": "", "count": ""},ORDER=[["도착과 접수", "2층 입구에서 소지품 검색을 받고 번호표를 뽑은 뒤, 키오스크에서 접수해요.", 1, 5], ["이름이 불리면 검사받으러 가요", "인성검사 중에 약 20명씩 이름이 불리면, 옷을 갈아입고 X-ray와 1층 검사를 다녀와요.", 6, 11], ["내 자리로 돌아와서", "하던 인성검사를 마치고, 고른 은행에 서류를 낸 뒤 내 자리에서 3층 호출을 기다려요.", 12, 14], ["3층 검사와 판정", "안내에 따라 3층에 올라가 정해진 순서대로 돌아요. 진료과는 해당하는 곳만 가요.", 15, 24], ["마무리", "2층으로 내려와 원래 옷으로 갈아입고 나가요.", 25, 26]],FN={f1:'1층',f2:'2층',f3:'3층'};
 function hit(e){if(APP.count)try{new Image().src=APP.count.replace('{e}',encodeURIComponent(e))}catch(x){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var sv=document.getElementById('survey');
-if(APP.survey){sv.textContent='만족도 조사 하기 (익명, 1분)';sv.onclick=function(){hit('survey');window.open(APP.survey,'_blank','noopener')}}
-else{sv.textContent='만족도 조사 (준비 중)';sv.disabled=true}
+try{var w=JSON.parse(localStorage.getItem('walkAt')||'null');if(w&&Date.now()-w.t<108e5&&w.i>0)document.getElementById('walkTxt').textContent='보던 곳('+(w.i+1)+'번 '+STOPS[w.i].name+')부터 이어서 봐요.'}catch(x){}
 document.getElementById('groups').innerHTML=ORDER.map(function(g){
   return '<div class="g"><h3>'+esc(g[0])+'</h3><p>'+esc(g[1])+'</p><ol>'+STOPS.slice(g[2]-1,g[3]).map(function(s,k){var n=g[2]+k;
-    return '<li><i>'+n+'</i><div>'+esc(s.name)+'<span class="fl">'+FN[s.f]+'</span><small>'+esc(s.desc)+'</small>'+(s.only?'<em>'+esc(s.only)+'</em>':'')+'</div></li>'}).join('')+'</ol></div>'}).join('');
+    return '<li><a href="guide_iso.html?go=1&at='+n+'"><i>'+n+'</i><div>'+esc(s.name)+'<span class="fl">'+FN[s.f]+'</span><small>'+esc(s.desc)+'</small>'+'</div><u aria-hidden="true">▶</u></a></li>'}).join('')+'</ol></div>'}).join('');
 var home=document.getElementById('home'),order=document.getElementById('order');
 function show(o){home.hidden=o;order.hidden=!o;scrollTo(0,0);(o?document.getElementById('hideOrder'):document.getElementById('showOrder')).focus({preventScroll:true})}
 document.getElementById('showOrder').onclick=function(){hit('order');show(true);history.pushState({o:1},'')};

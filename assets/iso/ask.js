@@ -1,6 +1,7 @@
 /* 궁금한 점 남기기 (2026-12-16) — guide_iso.html, career.html, enlist.html 이 함께 씀.
    지금은 시연용: 질문을 이 기기의 브라우저에만 저장하고 어디로도 보내지 않음.
    나중에 서버(예: Supabase)로 바꿀 때는 아래 STORE 의 save / list / remove 와 NOTICE 문구만 고치면 됨.
+   2026-12-25: guide_iso.html 은 ASK.set(지점) 뒤 ASK.open(단추)로 염. APP.ask(익명 설문 주소, {p} 자리에 지점 이름)가 있으면 글을 직접 받지 않고 설문을 염.
    사용: ASK.mount({body, head, parent, place, no, stop, faq}) — 안내 카드를 새로 그릴 때마다 부름 */
 (function(){
 'use strict';
@@ -37,7 +38,7 @@ css.textContent=[
 '#card:has(.askBtn) #askTop{display:block}',
 '.askBtn{display:block;width:100%;min-height:46px;margin:12px 0 4px;padding:8px;font-size:14.3px;line-height:1.4;background:#2d3878;color:#ffe68a;border:2px solid #ffd23f;border-radius:5px}',
 '#ask{position:absolute;inset:0;z-index:66;background:rgba(10,12,28,.72);display:flex;align-items:flex-end;justify-content:center;color:#fff;touch-action:manipulation;word-break:keep-all;overflow-wrap:anywhere;outline:none}',
-'#ask>.w{width:100%;max-height:calc(100% - 12px - env(safe-area-inset-top));display:flex;flex-direction:column;background:#1b2146;border-top:3px solid #f4f1e8;border-radius:12px 12px 0 0;font-size:15.4px;line-height:1.65}',
+'#ask>.w{width:100%;max-height:calc(100% - 12px - env(safe-area-inset-top));display:flex;flex-direction:column;background:#1b2146;border-top:3px solid #f4f1e8;border-radius:12px 12px 0 0;font-size:15.4px;line-height:1.65;animation:askUp .3s ease-out}','@keyframes askUp{from{transform:translateY(100%)}}','@media (prefers-reduced-motion: reduce){#ask>.w{animation:none}}',
 '#ask .h{flex:none;display:flex;align-items:center;gap:8px;padding:12px 14px 10px;border-bottom:2px solid #2d3878}',
 '#ask .h b{flex:1;font-size:18.7px;font-weight:400;color:#ffd23f}',
 '#ask .s{flex:1;min-height:0;overflow:auto;padding:12px 14px;touch-action:pan-y;-webkit-overflow-scrolling:touch}',
@@ -65,6 +66,8 @@ var ctx=null,el=null,view='write',draft={text:'',kind:KINDS[0]},pushed=false,ope
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function q(s){return el.querySelector(s)}
 
+var APP=window.APP||{};
+function set(c){ctx=c}
 function mount(c){ctx=c;
   var b=document.createElement('button');b.type='button';b.className='askBtn';b.textContent='원하는 답이 없나요? 궁금한 점 남기기';bind(b);c.body.appendChild(b);
   if(c.head&&!document.getElementById('askTop')){var t=document.createElement('button');t.type='button';t.id='askTop';t.textContent='? 질문';t.setAttribute('aria-label','궁금한 점 남기기');bind(t);c.head.insertBefore(t,c.head.lastElementChild)}}
@@ -75,13 +78,18 @@ function bind(b){b.addEventListener('click',function(e){e.stopPropagation();open
 function head(t,list){return '<div class="h"><b>'+t+'</b>'+(list?'<button type="button" data-k="list">남긴 질문</button>':'')+'<button type="button" data-k="close" aria-label="닫기">✕</button></div>'}
 function where(c){return esc(c.place+' · '+(c.no?c.no+'. ':'')+c.stop)}
 function paint(v){view=v;var w=q('.w');
-  if(v==='write'){var faq=ctx.faq||[];
-    w.innerHTML=head('궁금한 점 남기기',true)+'<div class="s"><span class="at">'+where(ctx)+'</span>'+
-      (faq.length?'<h3>먼저 확인해 보세요</h3>'+faq.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>'}).join(''):'')+
+  if(v==='write'&&(APP.ask||APP.stage1)){var fq=ctx.faq||[];
+    w.innerHTML=head('궁금해요',false)+'<div class="s"><span class="at">'+esc(ctx.stop)+'</span>'+
+      (fq.length?fq.map(function(f,i){return '<details'+(i?'':' open')+'><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>'}).join(''):'<p style="padding:12px 0">이 지점에는 아직 자주 묻는 질문이 없어요.</p>')+
+      '<div class="n"><p>'+(APP.ask?'찾는 답이 없으면 질문을 남겨 주세요. 익명이고, 모아서 안내를 고치는 데 써요. 답장은 드리지 않아요.':'질문 받기는 준비 중이에요. 급한 일은 병무민원상담 1588-9090(평일 9~18시)에 문의해 주세요.')+'</p></div></div>'+
+      '<div class="f"><button type="button" data-k="close">닫기</button>'+(APP.ask?'<button type="button" class="main" data-k="form">질문 남기기 ▶</button>':'')+'</div>'}
+  else if(v==='write'){var faq=ctx.faq||[];
+    w.innerHTML=head('궁금해요',true)+'<div class="s"><span class="at">'+where(ctx)+'</span>'+
+      (faq.length?'<h3>자주 묻는 질문</h3>'+faq.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>'}).join(''):'')+
       '<h3 id="askK">어떤 질문인가요?</h3><div class="k" role="radiogroup" aria-labelledby="askK">'+KINDS.map(function(k,i){return '<button type="button" role="radio" data-k="kind" data-i="'+i+'" aria-checked="'+(k===draft.kind)+'">'+k+'</button>'}).join('')+'</div>'+
       '<h3><label for="askT">질문이나 의견</label></h3><textarea id="askT" maxlength="'+MAX+'" placeholder="예) 렌즈를 끼고 가도 되나요?"></textarea>'+
       '<div class="c"><span>이름·연락처·주민등록번호·병력은 쓰지 마세요.</span><span id="askC"></span></div><div id="askBad" aria-live="polite"></div>'+
-      '<div class="n"><p>'+WHY+'</p><p>개별 답변은 드리지 않아요. 검토한 뒤 자주 묻는 질문에 올리는 방식이에요. 급하거나 개인적인 일은 병무청 누리집이나 상담 전화를 이용하세요.</p><p>'+AI+'</p></div></div>'+
+      '<div class="n"><p>답장은 드리지 않고, 모아서 안내를 고치는 데 써요. 급한 일은 병무민원상담 1588-9090(평일 9~18시)에 문의해 주세요.</p></div></div>'+
       '<div class="f"><button type="button" data-k="close">닫기</button><button type="button" class="main" data-k="save">질문 남기기</button></div>';
     var t=q('#askT');t.value=draft.text;t.addEventListener('input',function(){draft.text=t.value;count();if(q('#askBad').firstChild)check()});count()}
   else if(v==='done'){
@@ -114,7 +122,7 @@ function copy(b){STORE.list().then(function(a){
 function open(from){if(el||!ctx)return;opener=from;el=document.createElement('div');el.id='ask';el.tabIndex=-1;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','궁금한 점 남기기');
   el.innerHTML='<div class="w"></div>';ctx.parent.appendChild(el);paint('write');el.focus({preventScroll:true});
   el.addEventListener('click',function(e){if(e.target===el){close();return}var b=e.target.closest('[data-k]');if(!b)return;var k=b.dataset.k;
-    if(k==='close')close();else if(k==='save')save();else if(k==='list')paint('list');else if(k==='again'){paint('write');el.focus({preventScroll:true})}
+    if(k==='close')close();else if(k==='form')window.open(APP.ask.replace('{p}',encodeURIComponent((ctx.no?ctx.no+'. ':'')+ctx.stop)),'_blank','noopener');else if(k==='save')save();else if(k==='list')paint('list');else if(k==='again'){paint('write');el.focus({preventScroll:true})}
     else if(k==='kind'){draft.kind=KINDS[+b.dataset.i];[].forEach.call(el.querySelectorAll('[data-k=kind]'),function(x){x.setAttribute('aria-checked',x===b)})}
     else if(k==='mask'){draft.text=maskPII(draft.text).slice(0,MAX);q('#askT').value=draft.text;count();check()}
     else if(k==='del')STORE.remove(b.dataset.id).then(function(){paint('list')});
@@ -125,5 +133,5 @@ function open(from){if(el||!ctx)return;opener=from;el=document.createElement('di
 function onPop(){pushed=false;close()} // 휴대전화 '뒤로' = 창 닫기
 function close(){if(!el)return;removeEventListener('popstate',onPop);el.remove();el=null;if(pushed){pushed=false;try{history.back()}catch(e){}}
   if(opener&&document.contains(opener))opener.focus({preventScroll:true})}
-window.ASK={mount:mount,store:STORE,get isOpen(){return !!el}};
+window.ASK={mount:mount,set:set,open:open,store:STORE,get isOpen(){return !!el}};
 })();

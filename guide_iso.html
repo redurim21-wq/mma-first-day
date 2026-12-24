@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<script>window.APP={"stage1": true, "ask": false, "survey": "", "count": ""}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>window.APP={"stage1": true, "ask": "", "survey": "", "count": ""}</script>
 <title>병역 첫날 · 병역판정검사 미리 보기 (시범운행)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
@@ -23,39 +23,81 @@ button{font:inherit;color:#fff;cursor:pointer}
 #floors button.on{background:#ffd23f;color:#1b2146;border-color:#fff}
 #floors button.me::after{content:'●';font-size:8.8px;margin-left:3px;vertical-align:2px}
 #bgmBtn{margin-left:auto}
-#prog{display:none;text-align:right;font-size:12.1px;color:#c9d3ff;text-shadow:0 1px 0 #000}
 #allBtn{padding:5px 8px;font-size:13.2px;background:#2d3878;border:2px solid #f4f1e8;border-radius:5px}
-#loc{position:absolute;left:50%;top:calc(50px + env(safe-area-inset-top));transform:translate(-50%,-10px);padding:5px 14px;font-size:14.3px;opacity:0;transition:.35s;z-index:29;white-space:nowrap;pointer-events:none}
+#loc{position:absolute;left:50%;top:calc(100px + env(safe-area-inset-top));transform:translate(-50%,-10px);padding:5px 14px;font-size:14.3px;opacity:0;transition:.35s;z-index:29;white-space:nowrap;pointer-events:none}
+#ld{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:35;padding:14px 18px;font-size:15.4px;text-align:center;white-space:nowrap}#ld button{display:block;width:100%;min-height:44px;margin-top:10px;background:#ffd23f;color:#1b2146;border:2px solid #fff;border-radius:5px}
 #loc.show{opacity:1;transform:translate(-50%,0)}
 
 /* 아래 안내 카드 */
-#card{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:40;padding:12px 14px 10px;max-height:46%;display:flex;flex-direction:column}
+#card{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:40;padding:12px 14px 10px;max-height:58%;display:flex;flex-direction:column}
 #cHead{display:flex;align-items:baseline;gap:8px;cursor:pointer}
+#cNo{font-size:13.2px;color:#ffd23f;white-space:nowrap}
 #cNum{font-size:12.1px;color:#1b2146;background:#ffd23f;border-radius:3px;padding:1px 6px;white-space:nowrap}
 #cName{font-size:17.6px;flex:1}
 #cFold{font-size:12.1px;color:#8fb1ff}
 #cBody{overflow:auto;margin-top:8px;font-size:14.3px;line-height:1.65;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 #cBody .desc{color:#fff}
-#cBody .say{margin:8px 0;padding:7px 10px;background:#2d3878;border-radius:6px;color:#ffe68a;position:relative}
-#cBody .say::before{content:'안내';position:absolute;top:-8px;left:8px;font-size:11px;background:#ffd23f;color:#1b2146;padding:0 5px;border-radius:3px}
 #cBody ul{list-style:none;margin:6px 0}
 #cBody li{padding:2px 0 2px 18px;position:relative}
 #cBody li::before{content:'✓';position:absolute;left:2px;color:#7fe0a0}
-#cBody .warn{margin:8px 0;padding:6px 9px;border:2px solid #ff8a5c;border-radius:6px;font-size:13.2px;color:#ffd2bd;background:rgba(255,120,70,.1)}
 #toast.warn{border-color:#ff8a5c;box-shadow:0 0 0 3px #0a0c1c,0 0 18px 4px rgba(255,120,70,.55)}
 #toast.warn b{color:#ffb08f}
-#cBody .only{margin:6px 0;padding:6px 9px;border:2px dashed #8fb1ff;border-radius:6px;font-size:13.2px;color:#c9d3ff}
-#cBody details{margin:4px 0;font-size:13.2px;color:#c9d3ff}
-#cBody summary{cursor:pointer;color:#8fb1ff}
-#cBody .kioskBtn{display:block;width:100%;min-height:46px;margin:10px 0 12px;padding:9px;font-size:15.4px;background:#ffd23f;color:#1b2146;border:2px solid #fff;border-radius:5px}
+#cBody .role{margin-bottom:4px;padding:6px 10px;background:#2d3878;border-radius:6px;color:#ffe68a}
+/* 1인칭 체험 단추는 하늘색: 노란 '다음'과 헷갈리지 않게 */
+#cBody .kioskBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:8px 0 2px;padding:7px 9px;font-size:15.4px;background:#5cc8f5;color:#0c2340;border:2px solid #fff;border-radius:5px}
+#cBody .kioskBtn i{font-style:normal;font-size:12.1px;background:#0c2340;color:#8fe3ff;border-radius:3px;padding:2px 6px}
 #card.fold #cBody{display:none}
 #cNav{display:flex;gap:6px;margin-top:9px}
 #cNav button{flex:1;padding:8px 4px;font-size:14.3px;background:#2d3878;border:2px solid #f4f1e8;border-radius:5px}
 #cNav button.main{flex:2;background:#ffd23f;color:#1b2146;border-color:#fff}
 #cNav button:disabled{opacity:.35}
+#cNav #bAsk{flex:1.25;color:#ffe68a;border-color:#ffd23f}
+
+/* 진행 막대 */
+#bar{position:absolute;left:10px;right:10px;top:calc(48px + env(safe-area-inset-top));z-index:30;display:flex;gap:6px;align-items:stretch;background:rgba(20,23,42,.88);border:2px solid #8a93c0;border-radius:6px;padding:5px 6px}
+#segs{flex:1;display:flex;gap:4px;background:none;border:0;padding:0;min-width:0}
+#segs span{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:11px;line-height:1.25;color:#aab3dc;white-space:nowrap;text-align:center}
+#segs span i{display:block;height:8px;background:#3a4478;border-radius:4px;overflow:hidden}#segs span i b{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+#segs span.on{color:#ffd23f}#segs span.done{color:#fff}#segs span.done i b{background:#7fe0a0}
+#bList{flex:none;font-size:12.1px;padding:2px 7px;background:#2d3878;border:2px solid #f4f1e8;border-radius:5px}
+#homeBtn{padding:5px 8px;font-size:13.2px;background:#2d3878;border:2px solid #f4f1e8;border-radius:5px;white-space:nowrap}
+#allBtn,#floors button{white-space:nowrap}
+
+/* 종이컵과 채혈 용기 받기 */
+#give{position:absolute;inset:0;z-index:58;background:rgba(10,12,28,.7);display:flex;align-items:center;justify-content:center;padding:18px}
+#give .win{width:100%;max-width:350px;padding:14px;text-align:center}
+#give .pic{position:relative;height:190px;background:linear-gradient(#e9eef0 0 64%,#c9b48f 64%);border-radius:5px;overflow:hidden;margin-bottom:10px}
+#give .pic img{position:absolute;bottom:4px;width:124px;image-rendering:pixelated}
+#give .pic .l{left:-14px}#give .pic .r{right:-14px;transform:scaleX(-1)}
+#give .pic svg{position:absolute;left:50%;bottom:52px;z-index:1;width:134px;margin-left:-67px;animation:giveIn 1.5s ease-out both}
+@keyframes giveIn{0%{transform:translate(-62px,-8px) scale(.5);opacity:0}25%{opacity:1}70%{transform:translate(0,-26px) scale(1)}100%{transform:none}}
+#give b{display:block;font-size:19px;font-weight:400;color:#ffe68a;margin-bottom:4px}#give p{font-size:14.3px;line-height:1.6;color:#dfe5ff;margin-bottom:10px}
+#give button,#sv button{width:100%;min-height:48px;font-size:16.5px;background:#ffd23f;color:#1b2146;border:2px solid #fff;border-radius:5px}
+
+/* 만족도 조사 권하기 */
+#sv{position:absolute;inset:0;z-index:62;background:rgba(10,12,28,.78);display:flex;align-items:center;justify-content:center;padding:18px}
+#sv .win{width:100%;max-width:340px;padding:18px 16px;text-align:center;border-color:#ffd23f;animation:alertIn .35s}
+#sv b{display:block;font-size:20px;font-weight:400;line-height:1.5;color:#ffe68a;margin-bottom:6px}#sv p{font-size:14.3px;line-height:1.6;color:#dfe5ff;margin-bottom:12px}
+#sv .no{margin-top:8px;background:#2d3878;color:#fff}
+
+/* 1분 만에 훑어보기 (?quick=1) */
+#game.quick #top,#game.quick #bar,#game.quick #card{display:none}
+#qk{position:absolute;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+#qk .t{padding:calc(8px + env(safe-area-inset-top)) 10px 0}
+#qk .p{display:flex;gap:2px;margin-bottom:8px}#qk .p i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}#qk .p i.f{background:#ffd23f}
+#qk .p i.c::after{content:'';display:block;height:100%;background:#ffd23f;animation:qkP var(--d) linear forwards}#qk.stop .p i.c::after{animation-play-state:paused}@keyframes qkP{from{width:0}to{width:100%}}
+#qk .t div:last-child{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#qk button{pointer-events:auto;min-height:44px;padding:6px 14px;font-size:15.4px;background:#2d3878;border:2px solid #f4f1e8;border-radius:5px}
+#qk .ti{font-size:14.3px;background:rgba(20,23,42,.85);border-radius:5px;padding:5px 10px}
+#qk .b{padding:0 10px calc(12px + env(safe-area-inset-bottom))}
+#qk .cap{padding:14px;text-align:center;animation:qkC .28s ease-out}@keyframes qkC{from{transform:translateY(14px);opacity:0}}
+#qk .cap small{font-size:13.2px;background:#ffd23f;color:#1b2146;border-radius:3px;padding:2px 8px}
+#qk .cap b{display:block;font-size:22px;font-weight:400;color:#ffd23f;margin:8px 0 4px;line-height:1.35}#qk .cap span{display:block;font-size:17px;line-height:1.5;min-height:3em}
+#qk .ctl{display:flex;gap:8px;margin-top:12px}#qk .ctl button{flex:1}
+#qk .end button{display:block;width:100%;margin-top:8px;pointer-events:auto}#qk .end .main{background:#ffd23f;color:#1b2146;border-color:#fff}
 
 /* 목록 */
-#list{position:absolute;left:8px;right:8px;top:calc(52px + env(safe-area-inset-top));bottom:calc(8px + env(safe-area-inset-bottom));z-index:50;padding:12px;overflow:auto;font-size:14.3px}
+#list{position:absolute;left:8px;right:8px;top:calc(98px + env(safe-area-inset-top));bottom:calc(8px + env(safe-area-inset-bottom));z-index:50;padding:12px;overflow:auto;font-size:14.3px}
 #list h3{font-size:13.2px;color:#ffd23f;margin:8px 0 4px;font-weight:400}
 #list button{display:block;width:100%;text-align:left;padding:7px 8px;background:none;border:0;border-bottom:1px solid #2d3878;font-size:14.3px}
 #list button b{display:inline-block;width:26px;color:#8fb1ff;font-weight:400}
@@ -94,22 +136,24 @@ button{font:inherit;color:#fff;cursor:pointer}
 #title .t4{font-size:12.1px;color:#8a93c0;line-height:1.7;margin-top:8px}
 @keyframes bob{to{transform:translateY(-6px)}}
 @keyframes blink{50%{opacity:0}}
+@media (max-width:385px){#top{gap:4px}#homeBtn,#allBtn{font-size:12.1px!important;padding:6px 5px!important}#floors{gap:3px}#floors button{font-size:12.1px;padding:6px 6px}#segs span{font-size:10px}}
 </style>
 </head>
 <body>
 <div id="game">
   <canvas id="cv"></canvas>
   <div id="top">
+    <button id="homeBtn" type="button">◀ 처음으로</button>
     <div id="floors"><button data-f="f1">1층</button><button data-f="f2">2층</button><button data-f="f3">3층</button></div>
-    <div id="prog"></div>
-    <button id="bgmBtn" type="button" aria-label="배경음악 켜기 끄기">♪</button>
+    <button id="bgmBtn" type="button" aria-label="소리 켜기 끄기">♪</button>
     <button id="allBtn">전체 보기</button>
   </div>
+  <div id="bar"><button id="segs" type="button" aria-label="전체 과정 보기"></button><button id="bList" type="button">목록</button></div>
   <div id="loc" class="win"></div>
   <div id="card" class="win">
-    <div id="cHead"><span id="cNum"></span><span id="cName"></span><span id="cFold">접기</span></div>
+    <div id="cHead"><span id="cNum"></span><span id="cName"></span><span id="cNo"></span><span id="cFold">접기</span></div>
     <div id="cBody"></div>
-    <div id="cNav"><button id="bPrev">◀ 이전</button><button id="bList">목록</button><button id="bNext" class="main">다음 ▶</button></div>
+    <div id="cNav"><button id="bPrev">◀ 이전</button><button id="bAsk" type="button">궁금해요</button><button id="bNext" class="main">다음 ▶</button></div>
   </div>
   <div id="list" class="win" hidden></div>
   <div id="toast" class="win"><b></b><span></span></div>
@@ -117,15 +161,15 @@ button{font:inherit;color:#fff;cursor:pointer}
   <div id="title">
     <img src="assets/iso/hero/hero_casual_fr_idle.png" alt="">
     <div class="t1">병역 첫날</div>
-    <div class="t2">부산지방병무청 병역판정검사 길 안내</div>
+    <div class="t2">부산울산지방병무청 병역판정검사 길 안내</div>
     <div class="t3" id="startTxt">▶ 화면을 눌러 시작</div>
-    <div class="t4">층 전체를 한눈에 보고, '다음'을 누르면 순서대로 따라가요<br>두 손가락으로 확대·축소 · 끌어서 둘러보기 · 바닥을 누르면 걸어가기<br>시범운행 · 비공식 안내예요. 실제 절차와 다를 수 있어요</div>
+    <div class="t4">'다음'을 누르면 순서대로 따라가요<br>끌어서 둘러보고, 두 손가락으로 확대해요<br>시범운행 · 비공식 안내예요. 실제 절차와 다를 수 있어요</div>
   </div>
 </div>
 
-<script src="assets/iso/floors.js?v=20261223e"></script>
-<script src="assets/iso/stops.js?v=20261223e"></script>
-<script src="assets/iso/ask.js?v=20261223e"></script><script src="assets/iso/kiosk.js?v=20261223e"></script><script src="assets/iso/exam_fp.js?v=20261223e"></script><script src="assets/iso/bgm.js?v=20261223e"></script>
+<script src="assets/iso/floors.js?v=20261225b"></script>
+<script src="assets/iso/stops.js?v=20261225b"></script>
+<script src="assets/iso/ask.js?v=20261225b"></script><script src="assets/iso/kiosk.js?v=20261225b"></script><script src="assets/iso/exam_fp.js?v=20261225b"></script><script src="assets/iso/bgm.js?v=20261225b"></script>
 <script>
 (function(){
 'use strict';
@@ -156,15 +200,15 @@ function hit(e){if(!APP.count)return;try{new Image().src=APP.count.replace('{e}'
 /* ---------- 그림 ---------- */
 var IMG={};
 function img(src){if(IMG[src])return IMG[src];var i=new Image();i.src=src;IMG[src]=i;return i}
-var FV='?v=20261223e'; /* 층 그림을 고치면 바꿀 것 (tools/floor_fix_1224.py 등) */
-['f1','f2','f3'].forEach(function(f){img(A+f+'_base.webp');img(A+f+'_atlas.webp'+FV);img(A+f+'_under.webp?v=20261220a');img(A+f+'_annex.webp?v=20261223e')});
+var FV='?v=20261225a'; /* 층 그림을 고치면 바꿀 것 (tools/floor_fix_1224.py 등) */
+['f1','f2','f3'].forEach(function(f){img(A+f+'_base.webp');img(A+f+'_atlas.webp'+FV);img(A+f+'_under.webp?v=20261220a');img(A+f+'_annex.webp?v=20261225a')});
 /* 바깥 땅(ground.webp, 바닥 칸에 무늬를 맞춘 반복 그림)과 층 두께·그림자(f*_under.webp): game_assets/tools/ground_tile.py 로 만듦 (2026-12-20) */
 var GROUND=img(A+'ground.webp?v=20261220a'),groundPat=null;
 /* 정문 앞 4차로 도로·인도·횡단보도, 왼쪽 위 주차장 (위성사진 배치를 따름, 세 층 같이 씀): game_assets/tools/annex_roof.py (2026-12-21) */
 var ROAD=img(A+'road.webp?v=20261221e');
 /* 층마다 땅이 바닥보다 얼마나 아래인지(px): 1층은 도로 높이, 2층은 정문 바깥 계단만큼, 3층은 한 층 더 (annex_roof.py 의 DROP 과 같게) */
 var DROP={f1:0,f2:56,f3:137};
-var HV='?v=20261223e';var FR=['idle','walk1','walk2','walk3','walk4'];
+var HV='?v=20261225a';var FR=['idle','walk1','walk2','walk3','walk4'];
 ['hero_casual','hero_exam','npc_doc','npc_guard','npc_staff_m','npc_staff_f','npc_staff_f2','npc_staff_f3','npc_exam','npc_exam2','npc_exam3','npc_casual','npc_svc','npc_judge'].forEach(function(k){['fr','br'].forEach(function(v){FR.forEach(function(f){img(A+'hero/'+k+'_'+v+'_'+f+'.png'+HV)})})});
 
 FR.forEach(function(f){img(A+'hero/npc_svcb_br_'+f+'.png'+HV)});   // 뒷모습만 있는 접수 직원
@@ -242,7 +286,7 @@ NPCS.forEach(function(n){n.frame=0;n.ft=0;n.moving=false});
 
 /* ---------- 소리 ---------- */
 var AC=null;
-function beep(f,d,type,vol,at){if(!AC)return;var t=AC.currentTime+(at||0);var o=AC.createOscillator(),g=AC.createGain();
+function beep(f,d,type,vol,at){if(!AC||(APP.stage1&&window.BGM&&!BGM.on))return;var t=AC.currentTime+(at||0);var o=AC.createOscillator(),g=AC.createGain();
   o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(vol||.04,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
   o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}
 function tapSnd(){beep(520,.04,'square',.025)}
@@ -253,9 +297,9 @@ function arriveSnd(){beep(784,.08,'triangle',.05);beep(1175,.18,'triangle',.05,.
 
 /* ---------- 카메라 ---------- */
 var gw=0,gh=0,dpr=1,cam={x:0,y:0,z:.5},tgt={x:0,y:0,z:.5},mode='overview'; // overview | follow | free
-var TOP=56;
+var TOP=100,QUICK=QS.get('quick')==='1';
 function resize(){gw=game.clientWidth;gh=game.clientHeight;dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(gw*dpr);cv.height=Math.round(gh*dpr)}
-function cardH(){var c=$('card');return c.hidden?0:c.offsetHeight+10}
+function cardH(){if(QUICK){var k=document.querySelector('#qk .b');return k?k.offsetHeight:0}var c=$('card');return c.hidden?0:c.offsetHeight+10}
 function viewArea(){var t=TOP+8,b=gh-cardH();return {t:t,h:Math.max(120,b-t)}}
 function focusZ(){return clamp(gw/560,.55,1)}
 function overview(){var b0=FL[ST.view].bbox,bb=[b0[0],b0[1],b0[2],b0[3]+(DROP[ST.view]||0)*.6],va=viewArea(),z=Math.min(gw/(bb[2]-bb[0]+30),va.h/(bb[3]-bb[1]+30));
@@ -290,7 +334,7 @@ var fx=[];
 function draw(now){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#14172a';ctx.fillRect(0,0,gw,gh);
   cur=FL[ST.view];var z=cam.z;ctx.setTransform(dpr*z,0,0,dpr*z,-cam.x*dpr,-cam.y*dpr);ctx.imageSmoothingEnabled=z<1;
-  var base=IMG[A+ST.view+'_base.webp'],at=IMG[A+ST.view+'_atlas.webp'+FV],under=IMG[A+ST.view+'_under.webp?v=20261220a'],annex=IMG[A+ST.view+'_annex.webp?v=20261223e'];
+  var base=IMG[A+ST.view+'_base.webp'],at=IMG[A+ST.view+'_atlas.webp'+FV],under=IMG[A+ST.view+'_under.webp?v=20261220a'],annex=IMG[A+ST.view+'_annex.webp?v=20261225a'];
   if(!groundPat&&GROUND.naturalWidth)groundPat=ctx.createPattern(GROUND,'repeat');
   var dp=DROP[ST.view]||0;
   if(groundPat){ctx.save();ctx.translate(0,dp);ctx.fillStyle=groundPat;ctx.fillRect(Math.floor(cam.x/z)-2,Math.floor(cam.y/z)-2-dp,gw/z+4,gh/z+4);ctx.restore()}
@@ -316,6 +360,7 @@ function draw(now){
   fx=fx.filter(function(f){return now-f.t<600});
   fx.forEach(function(f){var a=(now-f.t)/600,p=P(f.gx,f.gy);ctx.strokeStyle='rgba(255,210,63,'+(1-a)+')';ctx.lineWidth=3/z;
     ctx.beginPath();ctx.ellipse(p[0],p[1],8+18*a,4+9*a,0,0,Math.PI*2);ctx.stroke()});
+  if(beam)drawBeam(now);
   if(TR)drawTransform(now);
 }
 function drawRoute(now){var i=ST.goal>=0?ST.goal:ST.idx+1;if(i<0||i>=STOPS.length||!ROUTES[i])return;
@@ -343,7 +388,7 @@ function drawMarkers(now){var z=cam.z,r=Math.max(13,11/z);ctx.save();ctx.textAli
   ctx.restore()}
 
 /* ---------- 걷기 ---------- */
-var pauseT=0,SPEED=+(new URLSearchParams(location.search).get("speed")||6),route=null; // {pts, f, onDone}
+var pauseT=0,SPEED=+(new URLSearchParams(location.search).get("speed")||6.6),route=null; // {pts, f, onDone}
 function setDir(vx,vy){hero.dir=Math.abs(vx)>=Math.abs(vy)?(vx>0?'px':'nx'):(vy>0?'py':'ny')}
 function walkTo(gx,gy,onDone,exc){EXC=exc||linkOf(ST.f,gx,gy);var pts=path(ST.f,hero.gx,hero.gy,gx,gy);EXC=null;
   if(!pts){route=null;return false}route={pts:pts,onDone:onDone,exc:exc||linkOf(ST.f,gx,gy)};return true}
@@ -384,15 +429,24 @@ async function jumpStop(i){if(busy)return;busy=true;clearTimeout(pauseT);route=n
 function outfitAt(i){return i>=6&&i<=24?'exam':'casual'}  // 6번(탈의실)에서 갈아입은 뒤 ~ 25번(환복)에서 다시 내 옷 (12-20 입구를 두 지점으로 나눠 번호 +1)
 function arrive(i,quiet){ST.goal=-1;ST.idx=i;ST.done=Math.max(ST.done,i-1);hero.moving=false;var s=STOPS[i];
   hero.dir=s.face||'ny';if(!quiet)arriveSnd();ST.act=s.acts&&ST.done>=i?s.acts.length:0;if(s.alert&&!alerted[i])setTimeout(function(){if(ST.idx===i&&!busy){alerted[i]=1;alertOut(s.alert)}},450);if(s.get)setTimeout(function(){if(ST.idx===i&&!busy)toast(s.get[0],s.get[1],!!s.get[2])},500);paintCard();paintFloors();
+  if(s.give&&!given)setTimeout(function(){if(ST.idx===i&&!busy)giveOut()},450);
+  saveWalk();
   if(s.gain&&ST.items.indexOf(s.gain.name)<0){ST.items.push(s.gain.name);setTimeout(function(){toast(s.gain.name+' 받았어요!',s.gain.desc)},400)}}
-/* 조별 부름: 화면 가운데에 크게 띄우고 누르면(또는 잠시 뒤) 출발 */
+/* 검사 부름: 화면 가운데에 크게 띄우고 누르면(또는 잠시 뒤) 출발 */
 function callOut(c,done){var d=document.createElement('button');d.id='call';d.className='win';d.type='button';d.innerHTML='<i>📢 부름</i><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span><em>눌러서 이동하기 ▶</em>';game.appendChild(d);var t=setTimeout(go,4500);
   function go(){clearTimeout(t);if(!d.parentNode)return;d.remove();done()}d.addEventListener('click',go);d.focus({preventScroll:true})}
 /* 꼭 봐야 하는 주의(채혈 쇼크): 누를 때까지 닫히지 않음 (2026-12-23) */
 var alerted={};function alertOut(a){var d=document.createElement('div');d.id='alert';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',a.t);
   d.innerHTML='<div class="win"><svg viewBox="0 0 84 74" aria-hidden="true"><path d="M42 6L78 68H6z" fill="#ffd23f" stroke="#c81e14" stroke-width="6" stroke-linejoin="round"/><path d="M42 26V48" stroke="#1b2146" stroke-width="7" stroke-linecap="round"/><circle cx="42" cy="58.5" r="4" fill="#1b2146"/></svg><b>'+esc(a.t)+'</b><strong>'+esc(a.big)+'</strong><ul>'+a.li.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><button type="button">'+esc(a.btn)+'</button></div>';
-  busy=true;$('top').inert=$('card').inert=true;game.appendChild(d);[0,.28,.56].forEach(function(t){beep(330,.16,'square',.05,t);beep(247,.16,'square',.05,t+.13)});
-  var b=d.querySelector('button');b.focus({preventScroll:true});b.addEventListener('click',function(){d.remove();$('top').inert=$('card').inert=false;busy=false;tapSnd();$('bNext').focus({preventScroll:true})})}
+  busy=true;$('top').inert=$('bar').inert=$('card').inert=true;game.appendChild(d);[0,.28,.56].forEach(function(t){beep(330,.16,'square',.05,t);beep(247,.16,'square',.05,t+.13)});
+  var b=d.querySelector('button');b.focus({preventScroll:true});b.addEventListener('click',function(){d.remove();$('top').inert=$('bar').inert=$('card').inert=false;busy=false;tapSnd();$('bNext').focus({preventScroll:true})})}
+/* 임상병리실: 종이컵 1개와 채혈 용기 4개를 건네받는 모습 (2026-12-25) */
+var given=false;function giveOut(){given=true;var d=document.createElement('div');d.id='give';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','종이컵과 채혈 용기 받기');
+  var tube=['#7d5bb0','#d2473c','#4b8fd0','#e2b53c'].map(function(c,k){var x=66+k*21;return '<path d="M'+x+' 24h13v43a6.5 6.5 0 0 1-13 0z" fill="#eef6fa" stroke="#4a5a78" stroke-width="1.6"/><rect x="'+(x+2.4)+'" y="36" width="8.2" height="17" fill="#fff" stroke="#c3cdd8"/><path d="M'+(x+3.6)+' 41h6m-6 4h6m-6 4h4" stroke="#8a93a8" stroke-width="1.2"/><rect x="'+(x-1.6)+'" y="12" width="16.2" height="14" rx="2.5" fill="'+c+'" stroke="#2a3350" stroke-width="1.6"/>'}).join('');
+  d.innerHTML='<div class="win"><div class="pic"><svg viewBox="0 0 150 80" aria-hidden="true"><path d="M8 22H54L48 74H14z" fill="#fff" stroke="#4a5a78" stroke-width="1.8"/><path d="M10.6 40H51.4L49.6 56H12.4z" fill="#a9d3ee"/><ellipse cx="31" cy="22" rx="24" ry="5.5" fill="#f4f7fa" stroke="#4a5a78" stroke-width="1.8"/>'+tube+'</svg></div><b>종이컵 1개, 채혈 용기 4개</b><p>컵은 소변검사에, 용기는 채혈대에서 써요.</p><button type="button">받았어요 ▶</button></div>';
+  [['l','npc_svc'],['r','hero_exam']].forEach(function(q){var m=new Image();m.className=q[0];m.alt='';m.src=A+'hero/'+q[1]+'_fr_idle.png'+HV;d.querySelector('.pic').appendChild(m)});
+  busy=true;$('top').inert=$('bar').inert=$('card').inert=true;game.appendChild(d);jingle();var b=d.querySelector('button');b.focus({preventScroll:true});
+  b.addEventListener('click',function(){d.remove();$('top').inert=$('bar').inert=$('card').inert=false;busy=false;tapSnd();$('bNext').focus({preventScroll:true})})}
 var toastT=0;function toast(a,b,warn,ms){var t=$('toast');t.querySelector('b').textContent=a;t.querySelector('span').textContent=b||'';t.classList.toggle('warn',!!warn);t.classList.add('show');if(warn)beep(220,.18,'square',.04);else jingle();clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},ms||(warn?4200:2600))}
 /* 순서 건너뛰기 주의 (2026-12-20 사용자 "단계를 거치지 않고 다음 단계로 넘어갈 수 없다는 주의"): 다음 지점보다 뒤로는 가지 못하게 하고 알려 줌 */
 function nextAllowed(){return Math.max(ST.idx,ST.done)+1}
@@ -402,43 +456,43 @@ function skipWarn(i){var n=nextAllowed(),s=STOPS[i];toast('순서를 건너뛸 �
 function esc(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function paintCard(){var c=$('card');c.classList.remove('fold');$('cFold').textContent='접기';
   var i=ST.idx,s=STOPS[i];$('bPrev').disabled=i<=0;$('bList').disabled=false;
-  if(i<0){$('cNum').textContent='시작';$('cName').textContent='2층 정문 앞';
-    $('cBody').innerHTML='<div class="desc">부산지방병무청은 언덕에 있어서 도로 쪽 계단을 올라가면 바로 <b>2층</b> 입구예요.</div><div class="say">층 전체 모습을 먼저 둘러보세요. 끌어서 움직이고, 두 손가락으로 확대할 수 있어요.</div><div class="desc">노란 점선이 다음에 갈 길이에요. \'안내 시작\'을 누르면 주인공이 1번 지점까지 걸어가요.</div>';
-    $('bNext').textContent='안내 시작 ▶';$('prog').textContent='0 / '+STOPS.length;return}
-  $('cNum').textContent=(i+1)+' / '+STOPS.length+' · '+FNAME[s.f];$('cName').textContent=s.name;
-  var h='<div class="desc">'+esc(s.desc)+'</div>';
-  if(s.kiosk)h+='<button type="button" class="kioskBtn" id="kioskBtn">'+(kioskDone?'✓ 키오스크 다시 해 보기':'키오스크 미리 해 보기 ▶')+'</button>';
-  if(s.fp&&window.EXAMFP)h+='<button type="button" class="kioskBtn" id="fpBtn">'+(fpDone[s.fp]?'✓ '+(s.fpBtn||'1인칭으로 다시 해 보기'):(s.fpBtn||'1인칭으로 미리 해 보기')+' ▶')+'</button>';
-  if(s.warn)h+='<div class="warn">⚠ '+esc(s.warn)+'</div>';
+  if(i<0){$('cNum').textContent='시작';$('cName').textContent='2층 정문 앞';$('cNo').textContent='';$('bAsk').hidden=true;
+    $('cBody').innerHTML='<ul><li>노란 점선을 따라 순서대로 걸어요</li><li>끌어서 둘러보고, 두 손가락으로 확대해요</li></ul>';
+    $('bNext').textContent='안내 시작 ▶';paintBar();return}
+  $('cNum').textContent=FNAME[s.f];$('cName').textContent=s.name;$('cNo').textContent=(i+1)+'/'+STOPS.length;
+  var h=s.role?'<div class="role">'+esc(s.desc)+'</div>':'';
   if(s.acts&&ST.act)h+='<div class="actDone">'+s.acts.slice(0,ST.act).map(function(a){return '✓ '+esc(a[1])}).join('<br>')+'</div>';
-  if(s.say)h+='<div class="say">'+esc(s.say)+'</div>';
-  if(s.todo&&s.todo.length)h+='<ul>'+s.todo.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>';
-  if(s.only)h+='<div class="only">'+esc(s.only)+'</div>';
-  (s.faq||[]).forEach(function(q){h+='<details><summary>'+esc(q[0])+'</summary>'+esc(q[1])+'</details>'});
+  else h+='<ul>'+s.todo.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>';
+  if(s.kiosk)h+=fpB('kioskBtn','키오스크 눌러 보기',kioskDone);
+  if(s.fp&&window.EXAMFP)h+=fpB('fpBtn',s.fpBtn||'직접 해 보기',fpDone[s.fp]);
   $('cBody').innerHTML=h;$('cBody').scrollTop=0;if(s.kiosk)$('kioskBtn').addEventListener('click',openKiosk);if(s.fp&&window.EXAMFP)$('fpBtn').addEventListener('click',function(){openFP(s.fp)});
-  if(APP.ask!==false)ASK.mount({body:$('cBody'),head:$('cHead'),parent:$('game'),place:'병역판정검사장',no:i+1,stop:s.name,faq:s.faq});
-  $('bNext').textContent=s.acts&&ST.act<s.acts.length?s.acts[ST.act][0]+' ▶':s.btn?s.btn+' ▶':(i===STOPS.length-1?'마치기':'다음 ▶');
-  $('prog').textContent=(i+1)+' / '+STOPS.length}
+  $('bAsk').hidden=false;ASK.set({parent:game,place:'병역판정검사장',no:i+1,stop:s.name,faq:s.faq});
+  $('bNext').textContent=s.acts&&ST.act<s.acts.length?s.acts[ST.act][0]+' ▶':s.btn?s.btn+' ▶':(i===STOPS.length-1?'마치기':'다음 ▶');paintBar()}
+function fpB(id,t,done){return '<button type="button" class="kioskBtn" id="'+id+'"><i>1인칭 체험</i>'+(done?'✓ ':'')+esc(t)+' ▶</button>'}
+/* 진행 막대: stops.js 의 SECTIONS. 누르면 목록이 열림 */
+function paintBar(){var i=ST.idx;$('segs').innerHTML=SECTIONS.map(function(q){var n=q[2]-q[1]+1,k=Math.max(0,Math.min(n,i+2-q[1])),on=i+1>=q[1]&&i+1<=q[2];
+  return '<span class="'+(on?'on':k===n?'done':'')+'" style="flex:'+Math.max(n,4)+' 1 0">'+'<i><b style="width:'+Math.round(k/n*100)+'%"></b></i>'+esc(q[0])+'</span>'}).join('')}
 /* 검사 5가지 1인칭 연습 (assets/iso/exam_fp.js, 2026-12-21): 흉부 X-ray·채혈·신장체중·혈압·시력. 키오스크처럼 다가간 뒤 열고, 닫으면 걷던 자리로 */
 var fpDone={};
 async function openFP(kind){if(!playing||busy||EXAMFP.isOpen||KIOSK.isOpen)return;busy=true;route=null;ST.goal=-1;tapSnd();
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!calm){var p=P(hero.gx,hero.gy),z=2.4;setMode('free');tgt.z=z;tgt.x=p[0]*z-gw/2;tgt.y=(p[1]-90)*z-gh*.42;await wait(520)}
-  $('top').inert=$('card').inert=true;
+  $('top').inert=$('bar').inert=$('card').inert=true;
   EXAMFP.open({kind:kind,parent:game,tap:tapSnd,ok:okSnd,beep:function(f,d){beep(f,d,'square',.05)},
-    onClose:function(r){$('top').inert=$('card').inert=false;busy=false;if(r.done){fpDone[kind]=true;hit('fp-done-'+kind)}setMode('follow');if(calm)camUpdate(true);paintCard();var b=$('fpBtn');if(b)b.focus({preventScroll:true});
+    onClose:function(r){$('top').inert=$('bar').inert=$('card').inert=false;busy=false;if(r.done){fpDone[kind]=true;hit('fp-done-'+kind)}saveWalk();setMode('follow');if(calm)camUpdate(true);paintCard();var b=$('fpBtn');if(b)b.focus({preventScroll:true});
       if(r.done)toast('연습 완료!',kind==='result'?'결과서는 잃어버리지 않게 챙겨요.':'검사장에서도 이렇게 하면 돼요.')}})}
 /* 접수 키오스크 1인칭 연습 (assets/iso/kiosk.js): 키오스크로 다가간 뒤 열고, 닫으면 걷던 자리로 */
 var kioskDone=false;
 async function openKiosk(){if(!playing||busy||KIOSK.isOpen)return;busy=true;route=null;ST.goal=-1;tapSnd();
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!calm){var p=P(hero.gx,hero.gy),z=2.4;setMode('free');tgt.z=z;tgt.x=p[0]*z-gw/2;tgt.y=(p[1]-90)*z-gh*.42;await wait(520)}
-  $('top').inert=$('card').inert=true;
+  $('top').inert=$('bar').inert=$('card').inert=true;
   KIOSK.open({parent:game,tap:tapSnd,ok:okSnd,shutter:function(){beep(1400,.04,'square',.05);beep(700,.07,'square',.05,.07)},
-    onClose:function(r){$('top').inert=$('card').inert=false;busy=false;if(r.done){kioskDone=true;hit('kiosk-done')}setMode('follow');if(calm)camUpdate(true);paintCard();$('kioskBtn').focus({preventScroll:true});
-      if(r.done)toast('접수 연습 완료!','검사장에서도 이 순서대로 하면 돼요. 이제 인성검사장 내 자리로 가요.')}})}
+    onClose:function(r){$('top').inert=$('bar').inert=$('card').inert=false;busy=false;if(r.done){kioskDone=true;hit('kiosk-done')}saveWalk();setMode('follow');if(calm)camUpdate(true);paintCard();$('kioskBtn').focus({preventScroll:true});
+      if(r.done)toast('접수 연습 완료!','이제 인성검사장 내 자리로 가요.')}})}
 function paintMoving(i){var s=STOPS[i];$('cNum').textContent='이동 중';$('cName').textContent=(i+1)+'. '+s.name;
-  $('cBody').innerHTML='<div class="desc">'+(s.f!==ST.f?FNAME[s.f]+'로 계단을 이용해 이동해요. ':'')+'노란 점선을 따라 걸어가는 중이에요.</div>';
+  $('cNo').textContent=(i+1)+'/'+STOPS.length;$('cName').textContent=s.name;$('bAsk').hidden=true;
+  $('cBody').innerHTML='<div class="desc">'+(s.f!==ST.f?'계단으로 '+FNAME[s.f]+'에 가는 중이에요':'걸어가는 중이에요')+'</div>';
   $('bNext').textContent='바로 가기 ⏩';$('bPrev').disabled=true;$('bList').disabled=true}
 function paintFloors(){[].forEach.call($('floors').children,function(b){b.classList.toggle('on',b.dataset.f===ST.view);b.classList.toggle('me',b.dataset.f===ST.f)})}
 
@@ -451,6 +505,9 @@ $('bNext').addEventListener('click',async function(){if(!playing||busy)return;
   if(i===STOPS.length-1){ending();return}
   goStop(i+1)});
 $('bPrev').addEventListener('click',function(){if(!playing||busy||ST.idx<=0)return;tapSnd();jumpStop(ST.idx-1)});
+$('segs').addEventListener('click',function(){$('bList').click()});
+$('bAsk').addEventListener('click',function(){if(!playing||busy||ST.idx<0)return;tapSnd();ASK.open($('bAsk'))});
+$('homeBtn').addEventListener('click',function(){tapSnd();goHome()});
 $('bList').addEventListener('click',function(){if(!playing||busy)return;tapSnd();openList()});
 $('cHead').addEventListener('click',function(){var c=$('card');c.classList.toggle('fold');$('cFold').textContent=c.classList.contains('fold')?'펼치기':'접기'});
 $('allBtn').addEventListener('click',function(){tapSnd();if(mode==='overview'){ST.view=ST.f;paintFloors();setMode('follow')}else setMode('overview')});
@@ -458,19 +515,31 @@ $('allBtn').addEventListener('click',function(){tapSnd();if(mode==='overview'){S
 function openList(){var L=$('list'),h='',last='';
   STOPS.forEach(function(s,i){if(s.f!==last){h+='<h3>'+FNAME[s.f]+'</h3>';last=s.f}
     h+='<button data-i="'+i+'" class="'+(i===ST.idx?'cur':i<=ST.done?'done':i>nextAllowed()?'lock':'')+'"><b>'+(i+1)+'</b>'+esc(s.name)+(i<=ST.done&&i!==ST.idx?' ✓':i>nextAllowed()?' 🔒':'')+'</button>'});
-  L.innerHTML=h+'<button class="close">닫기</button>';L.hidden=false}
-$('list').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('list').hidden=true;if(b.dataset.i!==undefined){if(+b.dataset.i>nextAllowed()){skipWarn(+b.dataset.i);return}jumpStop(+b.dataset.i)}});
+  L.innerHTML=h+'<button class="close" data-re="1">처음부터 다시 걷기</button><button class="close">닫기</button>';L.hidden=false}
+$('list').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('list').hidden=true;if(b.dataset.re){clearWalk();location.reload();return}if(b.dataset.i!==undefined){if(+b.dataset.i>nextAllowed()){skipWarn(+b.dataset.i);return}jumpStop(+b.dataset.i)}});
+/* 보던 곳 기억: 처음으로 갔다 오거나, 은행 영상을 보는 동안 화면이 다시 불려도 이어서 봄. 이 기기에만, 3시간 동안 (2026-12-25) */
+function saveWalk(){if(QUICK||ST.idx<0)return;try{localStorage.setItem('walkAt',JSON.stringify({t:Date.now(),i:ST.idx,done:ST.done,items:ST.items,fp:fpDone,kz:kioskDone,al:alerted,gv:given}))}catch(e){}}
+function clearWalk(){try{localStorage.removeItem('walkAt')}catch(e){}}
+function loadWalk(){try{var w=JSON.parse(localStorage.getItem('walkAt')||'null');return w&&Date.now()-w.t<108e5&&w.i>=0&&w.i<STOPS.length?w:null}catch(e){return null}}
+function goHome(){saveWalk();if(APP.stage1)location.href='index.html';else if(parent!==window)parent.postMessage('first-day-home','*');else location.href='worldmap.html'}
 /* 검사를 마친 기록: 지도(worldmap.html)가 읽고 주인공을 다음 장소로 걸어가게 함 */
 function markDone(){try{var a=localStorage.getItem('worldAt');if(!a||a==='home'||a==='exam'){localStorage.setItem('worldAt','career');localStorage.setItem('worldFrom','exam')}}catch(e){}}
-function ending(){hit('walk-done');if(APP.stage1){endingStage1();return}markDone();var fd=$('fade');$('fadeTxt').innerHTML='오늘 하루, 수고 많았어요!<br><br><span style="font-size:14.3px;color:#c9d3ff">받은 것: '+(ST.items.join(', ')||'-')+'</span><br><br><button id="again" style="padding:8px 16px;background:#ffd23f;color:#1b2146;border:2px solid #fff;border-radius:5px;font-size:15.4px">처음부터 다시</button> <button id="toMap" style="padding:8px 16px;background:#2d3878;color:#fff;border:2px solid #fff;border-radius:5px;font-size:15.4px">지도로 ▶</button>';
+function ending(){hit('walk-done');clearWalk();if(APP.stage1){endingStage1();return}markDone();var fd=$('fade');$('fadeTxt').innerHTML='오늘 하루, 수고 많았어요!<br><br><span style="font-size:14.3px;color:#c9d3ff">받은 것: '+(ST.items.join(', ')||'-')+'</span><br><br><button id="again" style="padding:8px 16px;background:#ffd23f;color:#1b2146;border:2px solid #fff;border-radius:5px;font-size:15.4px">처음부터 다시</button> <button id="toMap" style="padding:8px 16px;background:#2d3878;color:#fff;border:2px solid #fff;border-radius:5px;font-size:15.4px">지도로 ▶</button>';
   fd.classList.add('on');jingle();$('again').onclick=function(){location.reload()};$('toMap').onclick=function(){location.href='worldmap.html'}}
 function endingStage1(){var fd=$('fade'),B='display:block;width:100%;min-height:48px;margin-top:10px;padding:8px 16px;border:2px solid #fff;border-radius:5px;font-size:16.5px;';
   $('fadeTxt').innerHTML='<div style="max-width:300px;margin:0 auto">오늘 하루, 수고 많았어요!<br><br><span style="font-size:14.3px;color:#c9d3ff">받은 것: '+esc(ST.items.join(', ')||'-')+'</span><br><br>'+
-    (APP.survey?'<button id="survey" style="'+B+'background:#ffd23f;color:#1b2146">만족도 조사 하기 (1분)</button><span style="display:block;margin-top:6px;font-size:13.2px;color:#c9d3ff">익명이에요. 이름이나 연락처는 적지 마세요.</span>':'<button disabled style="'+B+'background:#2d3878;color:#c9d3ff;opacity:.6">만족도 조사 (준비 중)</button>')+
+    (APP.survey?'<button id="survey" style="'+B+'background:#ffd23f;color:#1b2146">설문 참여하기 (익명)</button>':'')+
     '<button id="toHome" style="'+B+'background:#2d3878;color:#fff">첫 화면으로</button><button id="again" style="'+B+'background:#2d3878;color:#fff">처음부터 다시 걷기</button></div>';
   fd.classList.add('on');jingle();
-  if(APP.survey)$('survey').onclick=function(){hit('survey');window.open(APP.survey,'_blank','noopener')};
+  if(APP.survey){$('survey').onclick=goSurvey;setTimeout(askSurvey,1200)}
   $('toHome').onclick=function(){location.href='index.html'};$('again').onclick=function(){location.href='guide_iso.html?go=1'}}
+
+function goSurvey(){hit('survey');window.open(APP.survey,'_blank','noopener')}
+/* 끝까지 걸어 본 사람에게만 만족도 조사를 권함. 주소(APP.survey)가 없으면 뜨지 않음 (2026-12-25) */
+function askSurvey(){if($('sv'))return;var d=document.createElement('div');d.id='sv';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','만족도 조사');
+  d.innerHTML='<div class="win"><b>만족도 조사에<br>참여해 주세요</b><p>병역의무자와 직원 모두 참여할 수 있어요. 이름은 묻지 않아요.</p><button type="button" class="yes">참여하기 ▶</button><button type="button" class="no">다음에 할게요</button></div>';
+  game.appendChild(d);$('fade').inert=true;okSnd();function off(){d.remove();$('fade').inert=false}
+  d.querySelector('.yes').onclick=function(){off();goSurvey()};d.querySelector('.no').onclick=off;d.querySelector('.yes').focus({preventScroll:true})}
 
 /* ---------- 환복 연출 (빛 기둥 + 회전 + 하얀 실루엣 + 반짝이) ---------- */
 var TR=null;
@@ -541,13 +610,42 @@ function keyVec(){var x=(keys.right?1:0)-(keys.left?1:0),y=(keys.down?1:0)-(keys
 
 /* ---------- 시작 ---------- */
 $('title').addEventListener('pointerdown',function(e){e.preventDefault();start()});
-function start(){if(playing)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}
+function start(){if(playing||QUICK)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}
   if(window.BGM){BGM.init(AC,$('bgmBtn'),function(){return KIOSK.isOpen||(window.EXAMFP&&EXAMFP.isOpen)});$('bgmBtn').hidden=false}
   okSnd();$('title').hidden=true;playing=true;paintCard();paintFloors();setMode('overview');camUpdate(true);showLoc('2층 전체');hit('walk-start');
-  if(QS.get('kiosk')==='1')jumpStop(STOPS.findIndex(function(s){return s.kiosk})).then(function(){setTimeout(openKiosk,300)})} // 첫 화면의 '키오스크 연습'에서 바로 들어옴
+  loading();var w=loadWalk(),kz=KIOSK.saved(),at=+QS.get('at');
+  /* 순서 보기에서 지금 있는 곳을 눌러 들어온 경우(?at=번호): 그 지점부터 시작 (2026-12-25) */
+  if(at>=1&&at<=STOPS.length){if(w){ST.items=w.items||[];fpDone=w.fp||{};kioskDone=!!w.kz;alerted=w.al||{};given=!!w.gv}try{history.replaceState(null,'','guide_iso.html?go=1')}catch(e){}ST.done=at-2;jumpStop(at-1);return}
+  if(w){ST.done=w.done;ST.items=w.items||[];fpDone=w.fp||{};kioskDone=!!w.kz;alerted=w.al||{};given=!!w.gv;jumpStop(w.i).then(function(){if(kz&&STOPS[w.i].kiosk)setTimeout(openKiosk,250);else if(w.i>0)setTimeout(function(){if(!busy)toast('보던 곳부터 이어서 해요','처음부터 하려면 위의 목록을 눌러요.')},300)})}}
+/* 느린 통신: 층 그림과 주인공이 올 때까지 알려 주고, 못 받으면 다시 부르게 함 (2026-12-25) */
+function loading(){var core=[A+'f2_base.webp',A+'f2_atlas.webp'+FV,A+'hero/hero_casual_fr_idle.png'+HV].map(img),d=null,t0=performance.now();
+  (function chk(){var bad=core.some(function(m){return m.complete&&!m.naturalWidth}),ok=core.every(function(m){return m.complete&&m.naturalWidth}),late=performance.now()-t0;
+    if(ok){if(d)d.remove();return}
+    if(late>500&&!d){d=document.createElement('div');d.id='ld';d.className='win';d.setAttribute('role','status');d.textContent='그림을 불러오는 중이에요…';game.appendChild(d)}
+    if(d&&!d.dataset.b&&(bad||late>15000)){d.dataset.b=1;d.innerHTML='통신이 느리거나 끊겼어요.<button type="button">다시 불러오기</button>';d.querySelector('button').onclick=function(){location.reload()}}
+    setTimeout(chk,250)})()}
 // 첫 화면에서 이미 눌러 들어온 경우(?go=1)에는 시작 화면을 다시 누르지 않게 바로 시작. 소리는 첫 터치 때 켜짐
 addEventListener('pointerdown',function(){if(AC&&AC.state==='suspended')AC.resume()},true);
-if(QS.get('go')==='1')setTimeout(start,0);
+if(QUICK)setTimeout(quick,0);else if(QS.get('go')==='1'||(KIOSK.saved()&&loadWalk()))setTimeout(start,0);
+
+/* ---------- 1분 만에 훑어보기 (?quick=1): 지점마다 순간이동하며 한 줄 설명. 저절로 넘어감 (2026-12-25) ---------- */
+var QT=2300,qt=0,qi=-1,qStop=false,beam=0;
+function quick(){$('title').hidden=true;game.classList.add('quick');hit('quick');var k=document.createElement('div');k.id='qk';k.style.setProperty('--d',QT+'ms');
+  k.innerHTML='<div class="t"><div class="p">'+STOPS.map(function(){return '<i></i>'}).join('')+'</div><div><span class="ti">1분 만에 훑어보기</span><button type="button" data-q="x">닫기 ✕</button></div></div><div class="b"></div>';game.appendChild(k);
+  k.addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b)return;var a=b.dataset.q;
+    if(a==='x')goHome();else if(a==='p'){if(qi>0)qGo(qi-1)}else if(a==='n')qGo(qi+1);else if(a==='re'){qStop=false;qGo(0)}
+    else if(a==='walk')location.href='guide_iso.html?go=1';else if(a==='prac')location.href='practice.html';
+    else if(a==='s'){qStop=!qStop;k.classList.toggle('stop',qStop);b.textContent=qStop?'▶ 계속':'❚❚ 멈춤';clearTimeout(qt);if(!qStop)qGo(qi)}});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)clearTimeout(qt);else if(!qStop&&qi<STOPS.length)qGo(qi)});
+  qGo(0)}
+function qGo(i){clearTimeout(qt);var k=$('qk'),b=k.querySelector('.b'),n=STOPS.length,f0=ST.f;qi=i;
+  [].forEach.call(k.querySelectorAll('.p i'),function(x,j){x.className=j<i?'f':''});k.classList.toggle('stop',qStop);
+  if(i>=n){b.innerHTML='<div class="cap win end"><b>끝까지 다 봤어요!</b><button type="button" class="main" data-q="walk">천천히 걸어 보기 ▶</button><button type="button" data-q="prac">접수와 검사 연습하기</button><button type="button" data-q="re">다시 보기 ↻</button><button type="button" data-q="x">첫 화면으로</button></div>';hit('quick-done');return}
+  var s=STOPS[i];void k.offsetWidth;k.querySelectorAll('.p i')[i].className='c';
+  ST.idx=i;ST.done=i-1;ST.f=ST.view=s.f;hero.gx=s.at[0];hero.gy=s.at[1];hero.dir=s.face||'ny';hero.outfit=outfitAt(i+(i===5?1:0));beam=performance.now();
+  b.innerHTML='<div class="cap win"><small>'+FNAME[s.f]+' · '+(i+1)+'/'+n+'</small><b>'+esc(s.name)+'</b><span>'+esc(s.desc)+'</span><div class="ctl"><button type="button" data-q="p"'+(i?'':' disabled')+'>◀ 이전</button><button type="button" data-q="s">'+(qStop?'▶ 계속':'❚❚ 멈춤')+'</button><button type="button" data-q="n">다음 ▶</button></div></div>';
+  setMode('follow');if(i===0||f0!==s.f)camUpdate(true);if(!qStop)qt=setTimeout(function(){qGo(i+1)},QT)}
+function drawBeam(now){var a=1-(now-beam)/420;if(a<=0)return;var p=P(hero.gx,hero.gy),w=34*(.4+a*.6),g=ctx.createLinearGradient(p[0]-w,0,p[0]+w,0);g.addColorStop(0,'rgba(143,227,255,0)');g.addColorStop(.5,'rgba(255,255,255,'+a*.95+')');g.addColorStop(1,'rgba(143,227,255,0)');ctx.fillStyle=g;ctx.fillRect(p[0]-w,p[1]-900,w*2,906)}
 
 /* ---------- 루프 ---------- */
 function updNpc(n,dt){if(!n.path){n.moving=false;return}if(n.pause>0){n.pause-=dt;n.moving=false;return}
