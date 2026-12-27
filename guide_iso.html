@@ -168,7 +168,7 @@ button{font:inherit;color:#fff;cursor:pointer}
 </div>
 
 <script src="assets/iso/floors.js?v=20261225b"></script>
-<script src="assets/iso/stops.js?v=20261227a"></script>
+<script src="assets/iso/stops.js?v=20261227b"></script>
 <script src="assets/iso/ask.js?v=20261225b"></script><script src="assets/iso/kiosk.js?v=20261225b"></script><script src="assets/iso/exam_fp.js?v=20261225b"></script><script src="assets/iso/bgm.js?v=20261225b"></script>
 <script>
 (function(){
@@ -204,8 +204,12 @@ var FV='?v=20261225a'; /* 층 그림을 고치면 바꿀 것 (tools/floor_fix_12
 ['f1','f2','f3'].forEach(function(f){img(A+f+'_base.webp');img(A+f+'_atlas.webp'+FV);img(A+f+'_under.webp?v=20261220a');img(A+f+'_annex.webp?v=20261225a')});
 /* 바깥 땅(ground.webp, 바닥 칸에 무늬를 맞춘 반복 그림)과 층 두께·그림자(f*_under.webp): game_assets/tools/ground_tile.py 로 만듦 (2026-12-20) */
 var GROUND=img(A+'ground.webp?v=20261220a'),groundPat=null;
-/* 정문 앞 4차로 도로·인도·횡단보도, 왼쪽 위 주차장 (위성사진 배치를 따름, 세 층 같이 씀): game_assets/tools/annex_roof.py (2026-12-21) */
-var ROAD=img(A+'road.webp?v=20261221e');
+/* 건물 둘레: road.webp(가까운 곳, 원래 크기)와 campus.webp(부지 전체, 절반 크기). 지도 배치를 따라 game_assets/tools/campus.py 로 그림 (2026-12-27) */
+var ROAD=img(A+'road.webp?v=20261227c'),CAMPUS=img(A+'campus.webp?v=20261227c');
+/* 둘레 보기 이름표: [이름, 칸 x, 칸 y, 높이, 종류(b 건물, p 다른 주차장, d 가야 할 곳, x 들어가면 안 되는 곳, n 그 밖), 1이면 이름표를 아래에] */
+var PLACES=[['병역판정검사장',20,10,60,'b'],['본관',37,-10,230,'b'],['현역입영센터 주차장',-16,8,20,'p'],['주차는 여기',46,-24,20,'d'],['입구 (2층 계단)',22.5,31,0,'d',1],['1층 민원봉사실 (입구 아님)',40,9,20,'x'],['본관 걷는 입구',53,28,0,'n'],['차량 정문',65.5,31,0,'n',1],['버스정류장',-16.5,33,60,'n'],['버스정류장',46.5,46,0,'n',1]];
+/* 본관 뒤 주차장에서 검사장 입구(도로 쪽 계단)까지 걷는 길 */
+var PARKWAY=[[52,-20],[65.5,-20],[65.5,-1.5],[53,-1.5],[53,31],[22.5,31],[22.5,28.5]];
 /* 층마다 땅이 바닥보다 얼마나 아래인지(px): 1층은 도로 높이, 2층은 정문 바깥 계단만큼, 3층은 한 층 더 (annex_roof.py 의 DROP 과 같게) */
 var DROP={f1:0,f2:56,f3:137};
 var HV='?v=20261225a';var FR=['idle','walk1','walk2','walk3','walk4'];
@@ -304,13 +308,16 @@ function viewArea(){var t=TOP+8,b=gh-cardH();return {t:t,h:Math.max(120,b-t)}}
 function focusZ(){return clamp(gw/560,.55,1)}
 function overview(){var b0=FL[ST.view].bbox,bb=[b0[0],b0[1],b0[2],b0[3]+(DROP[ST.view]||0)*.6],va=viewArea(),z=Math.min(gw/(bb[2]-bb[0]+30),va.h/(bb[3]-bb[1]+30));
   return {z:z,x:(bb[0]+bb[2])/2*z-gw/2,y:(bb[1]+bb[3])/2*z-(va.t+va.h/2)}}
-function minZ(){return overview().z*.9}
+function campus(){var va=viewArea(),z=Math.min(gw/4330,va.h/2500);return {z:z,x:1550*z-gw/2,y:(610+(DROP[ST.view]||0))*z-(va.t+va.h/2)}}
+function farOut(){return cam.z<overview().z*.8}
+function minZ(){return Math.min(overview().z*.9,campus().z)}
 function camUpdate(snap){
   if(mode==='overview'){var o=overview();tgt.x=o.x;tgt.y=o.y;tgt.z=o.z}
+  else if(mode==='campus'){var c=campus();tgt.x=c.x;tgt.y=c.y;tgt.z=c.z}
   else if(mode==='follow'&&ST.view===ST.f){var z=focusZ(),p=P(hero.gx,hero.gy),va=viewArea();tgt.z=z;tgt.x=p[0]*z-gw/2;tgt.y=(p[1]-70)*z-(va.t+va.h*.55)}
   if(snap){cam.x=tgt.x;cam.y=tgt.y;cam.z=tgt.z;return}
   var k=.12;cam.z+=(tgt.z-cam.z)*k;cam.x+=(tgt.x-cam.x)*k;cam.y+=(tgt.y-cam.y)*k}
-function setMode(m){mode=m;$('allBtn').textContent=m==='overview'?'따라가기':'전체 보기'}
+function setMode(m){var was=mode;mode=m;$('allBtn').textContent=m==='overview'?'따라가기':'전체 보기';if(m!==was&&m!=='free'&&playing&&ST.idx<0)paintCard()}
 
 /* ---------- 그리기 ---------- */
 var whiteCache={};
@@ -338,13 +345,14 @@ function draw(now){
   if(!groundPat&&GROUND.naturalWidth)groundPat=ctx.createPattern(GROUND,'repeat');
   var dp=DROP[ST.view]||0;
   if(groundPat){ctx.save();ctx.translate(0,dp);ctx.fillStyle=groundPat;ctx.fillRect(Math.floor(cam.x/z)-2,Math.floor(cam.y/z)-2-dp,gw/z+4,gh/z+4);ctx.restore()}
-  if(ROAD.naturalWidth)ctx.drawImage(ROAD,-800,dp);
+  if(CAMPUS.naturalWidth)ctx.drawImage(CAMPUS,-1300,-1100+dp,5800,4300);
+  if(ROAD.naturalWidth&&z*dpr>.5)ctx.drawImage(ROAD,-700,-300+dp);
   if(under&&under.naturalWidth)ctx.drawImage(under,0,0);
   /* 층에서 그리지 않은 자리(화장실·계단실·사무실)를 덮는 지붕 + 건물 뒤 나무: game_assets/tools/annex_roof.py */
   if(annex&&annex.naturalWidth)ctx.drawImage(annex,0,0);
   if(base&&base.naturalWidth)ctx.drawImage(base,0,0);
   // 동선 (바닥 위)
-  drawRoute(now);
+  if(!farOut())drawRoute(now);
   var list=cur.sprites.map(function(s){return {k:s[0],s:s}});
   NPCS.forEach(function(n){if(n.f===ST.view)list.push({k:n.gx+n.gy+.001,n:n})});
   var showHero=ST.view===ST.f&&!(TR&&TR.hideHero);
@@ -356,7 +364,7 @@ function draw(now){
     if(o.s){var s=o.s;if(at&&at.naturalWidth)ctx.drawImage(at,s[1],s[2],s[3],s[4],s[5],s[6],s[3],s[4])}
     else if(o.n)drawPerson(o.n.gx,o.n.gy,o.n.d,'npc_'+o.n.k,o.n.moving,o.n.frame,0,0);
     else drawPerson(hero.gx,hero.gy,hero.dir,'hero_'+hero.outfit,hero.moving,hero.frame,0,0)}
-  drawMarkers(now);
+  if(farOut())drawPlaces(dp);else drawMarkers(now);
   fx=fx.filter(function(f){return now-f.t<600});
   fx.forEach(function(f){var a=(now-f.t)/600,p=P(f.gx,f.gy);ctx.strokeStyle='rgba(255,210,63,'+(1-a)+')';ctx.lineWidth=3/z;
     ctx.beginPath();ctx.ellipse(p[0],p[1],8+18*a,4+9*a,0,0,Math.PI*2);ctx.stroke()});
@@ -374,6 +382,14 @@ function drawRoute(now){var i=ST.goal>=0?ST.goal:ST.idx+1;if(i<0||i>=STOPS.lengt
       ctx.strokeStyle='#14172a';ctx.lineWidth=4;var tx=(LINKS[sg.f].filter(function(l){return inR(a[0],a[1],[l.r[0]-.6,l.r[1]-.6,l.r[2]+.6,l.r[3]+.6])})[0]||{}).to;
       var lab=tx?(FNAME[tx]+(tx>sg.f?' ↑':' ↓')):'계단';ctx.strokeText(lab,pa[0],pa[1]-20);ctx.fillText(lab,pa[0],pa[1]-20)}
     void pb});
+  ctx.restore()}
+function drawPlaces(dp){var z=cam.z,C={b:'#1b2146',p:'#2a63b8',d:'#ffd23f',n:'#f4f1e8',x:'#d0281c'};STOPS.forEach(function(s){s._mk=null});
+  ctx.save();ctx.scale(1/z,1/z);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='12.1px Galmuri11,sans-serif';
+  ctx.lineJoin=ctx.lineCap='round';ctx.beginPath();PARKWAY.forEach(function(q,k){var p=P(q[0],q[1]);ctx[k?'lineTo':'moveTo'](p[0]*z,(p[1]+dp)*z)});
+  ctx.strokeStyle='#14172a';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle='#ffd23f';ctx.lineWidth=3;ctx.setLineDash([6,6]);ctx.lineDashOffset=-performance.now()/50;ctx.stroke();ctx.setLineDash([]);
+  PLACES.forEach(function(q){var p=P(q[1],q[2],q[3]),x=p[0]*z,y=(p[1]+dp)*z,w=ctx.measureText(q[0]).width+10,ty=q[5]?y+20:y-20,dk='bpx'.indexOf(q[4])>=0;if(x-cam.x<w/2+2||x-cam.x>gw-w/2-2)return;
+    ctx.strokeStyle='#14172a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,ty);ctx.stroke();
+    ctx.fillStyle=C[q[4]];ctx.fillRect(x-w/2,ty-10,w,20);ctx.strokeStyle=dk?'#fff':'#14172a';ctx.lineWidth=1.5;ctx.strokeRect(x-w/2,ty-10,w,20);ctx.fillStyle=dk?'#fff':'#14172a';ctx.fillText(q[0],x,ty+1)});
   ctx.restore()}
 function drawMarkers(now){var z=cam.z,r=Math.max(13,11/z);ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
   STOPS.forEach(function(s,i){if(s.f!==ST.view)return;if(i===24&&ST.idx<22)return;if(i===5&&ST.idx>=22)return;if(i===0&&ST.idx>=22)return;if(i===4&&ST.idx>4)return;if(i===11&&(ST.idx<5||ST.idx>11))return;if(i===13&&ST.idx<12)return; // 같은 자리 두 번(내 자리·탈의실)은 겹치지 않게
@@ -456,8 +472,11 @@ function skipWarn(i){var n=nextAllowed(),s=STOPS[i];toast('순서를 건너뛸 �
 function esc(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function paintCard(){var c=$('card');c.classList.remove('fold');$('cFold').textContent='접기';
   var i=ST.idx,s=STOPS[i];$('bPrev').disabled=i<=0;$('bList').disabled=false;
-  if(i<0){$('cNum').textContent='시작';$('cName').textContent='2층 정문 앞';$('cNo').textContent='';$('bAsk').hidden=true;
-    $('cBody').innerHTML='<ul><li>노란 점선을 따라 순서대로 걸어요</li><li>끌어서 둘러보고, 두 손가락으로 확대해요</li></ul>';
+  if(i<0){$('cNum').textContent='시작';$('cName').textContent='2층 입구 앞';$('cNo').textContent='';$('bAsk').hidden=true;
+    var cp=mode==='campus';$('cName').textContent=cp?'찾아오는 길':'2층 입구 앞';
+    $('cBody').innerHTML=(cp?'<ul><li>차는 본관 뒤 주차장에 대요</li><li>도로 쪽 계단을 올라 2층으로 들어가요</li></ul><p class="role" style="background:#a3231a;color:#fff;margin-top:4px">1층 민원봉사실은 검사 입구가 아니에요</p>':
+      '<ul><li>노란 점선을 따라 순서대로 걸어요</li><li>끌어서 둘러보고, 두 손가락으로 확대해요</li></ul>')+'<button class="kioskBtn" id="bCamp">'+(cp?'검사장으로 돌아가기':'찾아오는 길 보기 (주차장·입구)')+'</button>';
+    $('bCamp').onclick=function(){tapSnd();setMode(cp?'overview':'campus')};
     $('bNext').textContent='안내 시작 ▶';paintBar();return}
   $('cNum').textContent=FNAME[s.f];$('cName').textContent=s.name;$('cNo').textContent=(i+1)+'/'+STOPS.length;
   var h=s.role?'<div class="role">'+esc(s.desc)+'</div>':'';
@@ -616,6 +635,8 @@ function start(){if(playing||QUICK)return;try{AC=new (window.AudioContext||windo
   loading();var w=loadWalk(),kz=KIOSK.saved(),at=+QS.get('at');
   /* 순서 보기에서 지금 있는 곳을 눌러 들어온 경우(?at=번호): 그 지점부터 시작 (2026-12-25) */
   if(at>=1&&at<=STOPS.length){if(w){ST.items=w.items||[];fpDone=w.fp||{};kioskDone=!!w.kz;alerted=w.al||{};given=!!w.gv}try{history.replaceState(null,'','guide_iso.html?go=1')}catch(e){}ST.done=at-2;jumpStop(at-1);return}
+  /* 첫 화면의 '찾아오는 길'(?map=1): 부지 전체를 먼저 보여 줌. 보던 곳이 있으면 안내 시작을 누를 때 거기부터 이어 감 (2026-12-27) */
+  if(QS.get('map')==='1'){setMode('campus');camUpdate(true);if(w&&w.i>0)$('bNext').addEventListener('click',function(e){if(ST.idx<0){e.stopImmediatePropagation();location.href='guide_iso.html?go=1'}},true);return}
   if(w){ST.done=w.done;ST.items=w.items||[];fpDone=w.fp||{};kioskDone=!!w.kz;alerted=w.al||{};given=!!w.gv;jumpStop(w.i).then(function(){if(kz&&STOPS[w.i].kiosk)setTimeout(openKiosk,250);else if(w.i>0)setTimeout(function(){if(!busy)toast('보던 곳부터 이어서 해요','처음부터 하려면 위의 목록을 눌러요.')},300)})}}
 /* 느린 통신: 층 그림과 주인공이 올 때까지 알려 주고, 못 받으면 다시 부르게 함 (2026-12-25) */
 function loading(){var core=[A+'f2_base.webp',A+'f2_atlas.webp'+FV,A+'hero/hero_casual_fr_idle.png'+HV].map(img),d=null,t0=performance.now();
