@@ -46,14 +46,14 @@ a.b:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #
 </main>
 <main id="order" hidden>
 <h2>오늘 검사 순서</h2>
-<p class="sub">지금 있는 곳을 누르면 거기부터 보여 드려요.<br>보통 2시간 30분에서 3시간 걸려요. 그날 인원에 따라 달라질 수 있어요.</p>
+<p class="sub">지금 있는 곳을 누르면 거기부터 보여 드려요.<br>보통 2시간 40분에서 3시간 20분 걸려요. 그날 인원에 따라 달라질 수 있어요.</p>
 <div id="groups"></div>
 <button class="back" type="button" id="hideOrder">◀ 첫 화면으로</button>
 </main>
 <script src="assets/iso/stops.js"></script>
 <script>
 (function(){
-var APP={"stage1": true, "ask": "", "survey": "", "count": ""},ORDER=[["도착과 접수", "2층 입구에서 소지품 검색을 받고 번호표를 뽑은 뒤, 키오스크에서 접수해요.", 1, 5], ["이름이 불리면 검사받으러 가요", "인성검사 중에 약 20명씩 이름이 불리면, 옷을 갈아입고 X-ray와 1층 검사를 다녀와요.", 6, 11], ["내 자리로 돌아와서", "하던 인성검사를 마치고, 고른 은행에 서류를 낸 뒤 내 자리에서 3층 호출을 기다려요.", 12, 14], ["3층 검사와 판정", "안내에 따라 3층에 올라가 정해진 순서대로 돌아요. 진료과는 해당하는 곳만 가요.", 15, 24], ["마무리", "2층으로 내려와 원래 옷으로 갈아입고 나가요.", 25, 26]],FN={f1:'1층',f2:'2층',f3:'3층'};
+var APP={"stage1": true, "ask": "https://docs.google.com/forms/d/e/1FAIpQLSdliMakVEw9AU3S6E6kgxIM-xwWlxurvyAeQwGwguMzLrvP9A/viewform?usp=pp_url&entry.539013735={p}", "survey": "https://docs.google.com/forms/d/e/1FAIpQLSci7Cfqrzs8NrB5dsRN5es0HzlwwXVRzpBXW5x6w_xkM2THpw/viewform", "count": ""},ORDER=[["도착과 접수", "2층 입구에서 소지품 검색을 받고 번호표를 뽑은 뒤, 키오스크에서 접수해요.", 1, 5], ["이름이 불리면 검사받으러 가요", "인성검사 중에 약 20명씩 이름이 불리면, 옷을 갈아입고 X-ray와 1층 검사를 다녀와요.", 6, 11], ["내 자리로 돌아와서", "하던 인성검사를 마치고, 고른 은행에 서류를 낸 뒤 내 자리에서 3층 호출을 기다려요.", 12, 14], ["3층 검사와 판정", "안내에 따라 3층에 올라가 정해진 순서대로 돌아요. 진료과는 해당하는 곳만 가요.", 15, 24], ["마무리", "2층으로 내려와 원래 옷으로 갈아입고 나가요.", 25, 26]],FN={f1:'1층',f2:'2층',f3:'3층'};
 function hit(e){if(APP.count)try{new Image().src=APP.count.replace('{e}',encodeURIComponent(e))}catch(x){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 try{var w=JSON.parse(localStorage.getItem('walkAt')||'null');if(w&&Date.now()-w.t<108e5&&w.i>0)document.getElementById('walkTxt').textContent='보던 곳('+(w.i+1)+'번 '+STOPS[w.i].name+')부터 이어서 봐요.'}catch(x){}
