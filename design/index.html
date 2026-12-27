@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>병역 첫날 디자인 투표</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>*{box-sizing:border-box;margin:0}body{background:#d3d9e3;color:#1d2433;font:16px/1.5 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{width:100%;max-width:900px;margin:0 auto;padding:14px 16px 10px}h1{font-size:20px;letter-spacing:-.02em}header p{font-size:14.5px;color:#434d62;margin-top:2px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.sw{display:flex;flex:1;gap:3px;background:#bcc5d3;border-radius:11px;padding:3px}button{flex:1;font:inherit;font-weight:600;font-size:14.5px;min-height:42px;padding:4px 6px;border:0;border-radius:8px;background:none;color:#1d2433;cursor:pointer;white-space:nowrap}button[aria-pressed=true]{background:#fff}#pick button[aria-pressed=true]{background:#1d2433;color:#fff}:focus-visible{outline:3px solid #2f6fe0;outline-offset:2px}
+.row{flex:1;display:grid;grid-template-columns:repeat(2,390px);gap:40px;justify-content:center;padding:6px 16px 16px}figure{display:flex;flex-direction:column;min-width:0}figcaption{font-weight:700;font-size:18px;padding:0 4px 8px}iframe{flex:1;display:block;width:100%;min-height:760px;border:0;border-radius:22px;background:#fff;box-shadow:0 12px 34px rgba(29,36,51,.26)}
+footer{position:sticky;bottom:0;background:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center;justify-content:center;font-size:14.5px}footer a{background:#1d2433;color:#fff;font-weight:700;font-size:16px;text-decoration:none;border-radius:11px;padding:12px 26px;white-space:nowrap}footer a[aria-disabled=true]{opacity:.45}
+.pick{display:none}@media (max-width:860px){.pick{display:flex}.row{grid-template-columns:minmax(0,430px);padding:0 10px 10px}figure,figcaption{display:none}figure.on{display:flex}iframe{min-height:480px}header{padding:10px 12px 8px}h1{font-size:18px}.ctl{flex-direction:column;margin-top:8px}footer{padding-top:8px}footer span{flex:1}}</style></head><body>
+<header><h1>어느 디자인이 더 좋은가요?</h1><p>내용과 움직임은 같고 디자인만 달라요. 직접 눌러 보세요.</p><div class="ctl"><div class="sw pick" id="pick"><button data-k="1">1안</button><button data-k="2">2안</button></div>
+<div class="sw" id="sw"><button data-s="0">첫 화면</button><button data-s="1">2층 전체</button><button data-s="2">지점 안내</button><button data-s="3">찾아오는 길</button></div></div></header>
+<div class="row"><figure data-k="1"><figcaption>1안</figcaption><iframe title="1안 화면"></iframe></figure><figure data-k="2"><figcaption>2안</figcaption><iframe title="2안 화면"></iframe></figure></div>
+<footer><span id="ft">두 안을 다 보셨다면 투표해 주세요. 익명이에요.</span><a id="vote" target="_blank" rel="noopener">투표하기</a></footer>
+<script>
+var VOTE='https://docs.google.com/forms/d/e/1FAIpQLScAbz4oAETV7jB1crJZDz8sRmUX4V3fXYpWWetIRApe166vvg/viewform';
+var S=0,K=Math.random()<.5?'1':'2',F=[].slice.call(document.querySelectorAll('figure')),wide=matchMedia('(min-width:861px)'),$=function(i){return document.getElementById(i)};
+if(VOTE)$('vote').href=VOTE;else $('vote').setAttribute('aria-disabled','true');
+function url(k){return S===0?'index_'+k+'.html':'guide_'+k+'.html?go=1'+(S===2?'&at=4':S===3?'&map=1':'')}
+function paint(re){F.forEach(function(f){var k=f.dataset.k,on=wide.matches||k===K,i=f.querySelector('iframe'),u=url(k);f.classList.toggle('on',k===K);
+  if(!on){i.removeAttribute('src');return}if(re||i.getAttribute('src')!==u){try{localStorage.removeItem('walk_'+k)}catch(e){}i.src=u}});
+  document.querySelectorAll('#sw button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.s===S)});document.querySelectorAll('#pick button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===K)})}
+$('sw').onclick=function(e){if(e.target.dataset.s){S=+e.target.dataset.s;paint(true)}};$('pick').onclick=function(e){if(e.target.dataset.k){K=e.target.dataset.k;paint()}};wide.onchange=function(){paint()};paint();
+</script></body></html>
